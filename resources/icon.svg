@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Robot 02 Retro: robot kotak layar klasik, zamrud + emas di atas transparan (latar krem dari iconBackgroundColor) -->
+  <!-- antena -->
+  <line x1="512" y1="212" x2="512" y2="110" stroke="#0B6E5D" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="512" cy="86" r="46" fill="#D9A62E"/>
+  <!-- telinga -->
+  <rect x="118" y="400" width="72" height="170" rx="30" fill="#0B6E5D"/>
+  <rect x="834" y="400" width="72" height="170" rx="30" fill="#0B6E5D"/>
+  <rect x="134" y="440" width="40" height="90" rx="18" fill="#D9A62E"/>
+  <rect x="850" y="440" width="40" height="90" rx="18" fill="#D9A62E"/>
+  <!-- kepala kotak -->
+  <rect x="178" y="212" width="668" height="560" rx="110" fill="#0B6E5D"/>
+  <rect x="178" y="212" width="668" height="560" rx="110" fill="none" stroke="#084C3F" stroke-width="14"/>
+  <!-- layar klasik -->
+  <rect x="252" y="292" width="520" height="330" rx="70" fill="#F7EFCE"/>
+  <rect x="252" y="292" width="520" height="330" rx="70" fill="none" stroke="#D9A62E" stroke-width="12"/>
+  <!-- mata dot-matrix -->
+  <g fill="#14201B">
+    <circle cx="392" cy="420" r="34"/>
+    <circle cx="632" cy="420" r="34"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="380" cy="406" r="11"/>
+    <circle cx="620" cy="406" r="11"/>
+  </g>
+  <!-- mulut dot-matrix -->
+  <g fill="#14201B">
+    <rect x="416" y="520" width="26" height="26" rx="8"/>
+    <rect x="458" y="534" width="26" height="26" rx="8"/>
+    <rect x="500" y="520" width="26" height="26" rx="8"/>
+    <rect x="542" y="534" width="26" height="26" rx="8"/>
+    <rect x="584" y="520" width="26" height="26" rx="8"/>
+  </g>
+  <!-- pipi -->
+  <circle cx="316" cy="520" r="24" fill="#E8955A" opacity="0.75"/>
+  <circle cx="708" cy="520" r="24" fill="#E8955A" opacity="0.75"/>
+  <!-- leher + badan kecil -->
+  <rect x="452" y="772" width="120" height="44" fill="#084C3F"/>
+  <path d="M332 816 h360 l44 150 a30 30 0 0 1 -29 38 H317 a30 30 0 0 1 -29 -38 Z" fill="#0B6E5D"/>
+  <circle cx="512" cy="906" r="34" fill="#D9A62E"/>
+  <circle cx="512" cy="906" r="16" fill="#FFF6E5"/>
+</svg>
