@@ -1,0 +1,35 @@
+-- =====================================================================
+-- MuseDeck — Migrasi 002 (OPSIONAL, tidak dijalankan otomatis):
+-- Row Level Security sesuai PRD Bab 10.1.
+--
+-- Server Tahap 2 terhubung sebagai SATU role service (pemilik koneksi dari
+-- DATABASE_URL Supabase) dan menegakkan isolasi hub_id di kode service.
+-- Aktifkan RLS hanya bila Anda juga membuat policy per peran sesuai model
+-- Supabase Anda (mis. peran `authenticated` dengan klaim hub_id), karena
+-- mengaktifkan RLS tanpa policy akan memblokir semua akses — termasuk
+-- role service yang tidak bypass RLS.
+--
+-- Contoh policy baca-untuk-service diberikan di bawah dalam keadaan
+-- TERKOMENTAR. Tinjau sebelum dipakai di produksi.
+-- =====================================================================
+
+-- ALTER TABLE hubs ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE agent_slots ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE conversations ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE memories ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE connectors ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE connector_secrets ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE connector_permissions ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE approvals ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE channel_bindings ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE jobs_queue ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE council_sessions ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE hub_theme_settings ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE hub_mascot_settings ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE custom_themes ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE handoff_packages ENABLE ROW LEVEL SECURITY;
+--
+-- Audit log append-only: cabut hak ubah/hapus dari role aplikasi Anda:
+-- REVOKE UPDATE, DELETE ON audit_logs FROM <role_aplikasi>;

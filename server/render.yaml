@@ -1,0 +1,35 @@
+# Render (free tier) — Web Service dari repo ini.
+# Isi semua env di dashboard Render (Environment), jangan di file ini,
+# kecuali nilai yang memang bukan rahasia.
+services:
+  - type: web
+    name: musedeck-hub
+    rootDir: server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false        # tempel connection string Supabase (pooler, port 6543)
+      - key: OWNER_TOKEN
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false        # hex 64 karakter; SIMPAN salinannya di tempat aman
+      - key: OAUTH_REDIRECT_BASE
+        sync: false        # https://<nama-service>.onrender.com
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: BROKER_INTERNAL_TOKEN
+        generateValue: true
