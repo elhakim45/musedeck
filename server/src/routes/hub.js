@@ -21,6 +21,53 @@ function publicSlot(s) {
 }
 
 function register() {
+  /* Halaman sambutan alamat utama: server ini API murni, jadi "/" diberi
+     sambutan ramah (HTML untuk browser, JSON untuk klien API) alih-alih 404. */
+  route('GET', '/', async (req, res) => {
+    let dbOk = false;
+    try { await db.q('SELECT 1'); dbOk = true; } catch (e) { dbOk = false; }
+    const info = {
+      status: dbOk ? 'ok' : 'degraded',
+      service: 'musedeck-hub',
+      version: config.version,
+      stage: 'tahap-2',
+      message: 'MuseDeck Hub aktif. Ini server API MuseDeck (Hub + Agent Router + Connector Broker); tidak ada halaman web di alamat ini.',
+      health: '/health',
+      db: dbOk ? 'connected' : 'error',
+      time: new Date().toISOString(),
+    };
+    if ((req.headers.accept || '').includes('text/html')) {
+      const html = '<!DOCTYPE html>\n<html lang="id">\n<head>\n<meta charset="utf-8">\n'
+        + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        + '<title>MuseDeck Hub</title>\n<style>\n'
+        + 'body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0e1a2b;color:#f5efdd;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}\n'
+        + '.card{max-width:520px;width:100%;background:#14263d;border:1px solid #c9a227;border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.35)}\n'
+        + 'h1{margin:0 0 6px;font-size:26px;color:#e9c766}\n'
+        + '.sub{margin:0 0 16px;color:#b9c6d4;font-size:14px}\n'
+        + '.row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #24405e;font-size:14px}\n'
+        + '.ok{color:#7dd87d;font-weight:600}\n'
+        + 'a{color:#e9c766}\n'
+        + 'p.note{font-size:13px;color:#b9c6d4;line-height:1.5}\n'
+        + '</style>\n</head>\n<body>\n<div class="card">\n'
+        + '<h1>🤖 MuseDeck Hub</h1>\n'
+        + '<p class="sub">Server Hub + Agent Router + Connector Broker</p>\n'
+        + '<div class="row"><span>Status</span><span class="ok">' + (dbOk ? 'Aktif' : 'Terganggu') + '</span></div>\n'
+        + '<div class="row"><span>Versi</span><span>' + info.version + ' · Tahap 2</span></div>\n'
+        + '<div class="row"><span>Database</span><span>' + (dbOk ? 'Terhubung' : 'Error') + '</span></div>\n'
+        + '<p class="note">Alamat ini adalah server API untuk aplikasi MuseDeck, bukan halaman web. '
+        + 'Pemeriksaan kesehatan server ada di <a href="/health">/health</a>.</p>\n'
+        + '</div>\n</body>\n</html>';
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Correlation-Id': req.correlationId,
+        'Access-Control-Allow-Origin': '*',
+      });
+      res.end(html);
+      return;
+    }
+    res.json(200, info);
+  });
+
   route('GET', '/health', async (req, res) => {
     let dbOk = false;
     try { await db.q('SELECT 1'); dbOk = true; } catch (e) { dbOk = false; }
