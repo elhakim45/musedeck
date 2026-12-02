@@ -1,0 +1,6 @@
+node_modules/
+android/
+*.apk
+resources/icon.png
+resources/splash.png
+.DS_Store
