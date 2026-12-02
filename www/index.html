@@ -1,0 +1,2679 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0B6E5D" />
+    <script>var APP_VERSION = "0.1.0";</script>
+    <link rel="icon" href="data:," />
+    <title>MuseDeck — Aplikasi Multi-Agen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --page-bg:#171C22;
+        --page-panel:#1F262E;
+        --page-ink:#EDF1F4;
+        --page-ink-dim:#9AA7B1;
+        --page-line:#2E3740;
+        --app-bg:#F2F4F2;
+        --app-surface:#FFFFFF;
+        --app-surface-2:#E9EDE9;
+        --app-ink:#14201B;
+        --app-ink-dim:#5C6B64;
+        --app-line:#DCE2DC;
+        --accent:#0B6E5D;
+        --accent-ink:#FFFFFF;
+        --accent-soft:#DDEEE8;
+        --amber:#C77F0A;
+        --amber-soft:#F7ECD2;
+        --red:#C2432B;
+        --red-soft:#F9E3DC;
+        --wa:#1FA855;
+        --shadow:0 30px 80px rgba(0,0,0,.55);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --page-bg:#0D1114;
+          --page-panel:#161C20;
+          --page-ink:#EDF1F4;
+          --page-ink-dim:#93A1AB;
+          --page-line:#28323A;
+          --app-bg:#131917;
+          --app-surface:#1C2421;
+          --app-surface-2:#242E2A;
+          --app-ink:#EAF0EC;
+          --app-ink-dim:#9DB0A5;
+          --app-line:#2C3833;
+          --accent:#2FA98F;
+          --accent-ink:#0B1512;
+          --accent-soft:#1E3A33;
+          --amber:#E0A83E;
+          --amber-soft:#3A2F16;
+          --red:#E07A5F;
+          --red-soft:#3D231C;
+          --shadow:0 30px 80px rgba(0,0,0,.7);
+        }
+      }
+      /* ============ THEMES (dipilih di Pengaturan) ============ */
+      :root[data-theme="zamrud"]{
+        --app-bg:#F2F4F2; --app-surface:#FFFFFF; --app-surface-2:#E9EDE9;
+        --app-ink:#14201B; --app-ink-dim:#5C6B64; --app-line:#DCE2DC;
+        --accent:#0B6E5D; --accent-ink:#FFFFFF; --accent-soft:#DDEEE8;
+      }
+      :root[data-theme="samudra"]{
+        --app-bg:#EEF3F8; --app-surface:#FFFFFF; --app-surface-2:#E1EAF3;
+        --app-ink:#12233A; --app-ink-dim:#5A6E84; --app-line:#D2DEE9;
+        --accent:#1D5FA8; --accent-ink:#FFFFFF; --accent-soft:#DCE9F7;
+      }
+      :root[data-theme="senja"]{
+        --app-bg:#FBF2EA; --app-surface:#FFFFFF; --app-surface-2:#F6E4D5;
+        --app-ink:#2C1B12; --app-ink-dim:#7D6252; --app-line:#EEDCCB;
+        --accent:#BC4E24; --accent-ink:#FFFFFF; --accent-soft:#FBE2D3;
+      }
+      :root[data-theme="anggrek"]{
+        --app-bg:#F3EFF8; --app-surface:#FFFFFF; --app-surface-2:#E9E1F2;
+        --app-ink:#231A33; --app-ink-dim:#6E6082; --app-line:#DDD2EA;
+        --accent:#6D3FA0; --accent-ink:#FFFFFF; --accent-soft:#EBDFF7;
+      }
+      :root[data-theme="emas"]{
+        --app-bg:#FAF6E8; --app-surface:#FFFFFF; --app-surface-2:#F1E9CB;
+        --app-ink:#2B2310; --app-ink-dim:#776C4B; --app-line:#E7DCB9;
+        --accent:#8C6D0F; --accent-ink:#FFFFFF; --accent-soft:#F6ECC5;
+      }
+      :root[data-theme="malam"]{
+        --app-bg:#14181B; --app-surface:#1F2529; --app-surface-2:#2B3237;
+        --app-ink:#EEF2F4; --app-ink-dim:#A2AFB7; --app-line:#333C42;
+        --accent:#D9A62E; --accent-ink:#1E1805; --accent-soft:#3D3319;
+        --amber-soft:#3A2F16; --red-soft:#3D231C;
+      }
+      :root[data-theme="samudra-malam"]{
+        --app-bg:#0C1521; --app-surface:#152335; --app-surface-2:#1F344C;
+        --app-ink:#EAF2FA; --app-ink-dim:#9AB0C8; --app-line:#2A4059;
+        --accent:#5BA8E8; --accent-ink:#071422; --accent-soft:#1B3350;
+        --amber-soft:#3A2F16; --red-soft:#3D231C;
+      }
+      :root[data-theme="zamrud-malam"]{
+        --app-bg:#0B1812; --app-surface:#13251C; --app-surface-2:#1D3629;
+        --app-ink:#E6F2EB; --app-ink-dim:#97B3A4; --app-line:#294739;
+        --accent:#35C48D; --accent-ink:#05130C; --accent-soft:#173B2A;
+        --amber-soft:#3A2F16; --red-soft:#3D231C;
+      }
+      :root[data-theme="anggrek-malam"]{
+        --app-bg:#171024; --app-surface:#231735; --app-surface-2:#312049;
+        --app-ink:#F0EAF8; --app-ink-dim:#B3A3CC; --app-line:#3E2F5C;
+        --accent:#B78CFF; --accent-ink:#1B0E33; --accent-soft:#332054;
+        --amber-soft:#3A2F16; --red-soft:#3D231C;
+      }
+      :root[data-theme="senja-malam"]{
+        --app-bg:#1A120C; --app-surface:#281B12; --app-surface-2:#38271A;
+        --app-ink:#F7EDE2; --app-ink-dim:#C2A892; --app-line:#483626;
+        --accent:#E8955A; --accent-ink:#2A1303; --accent-soft:#472C18;
+        --amber-soft:#3D2E14; --red-soft:#40241B;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:var(--page-bg);
+        color:var(--page-ink);
+        min-height:100vh;
+      }
+      button{ font-family:inherit; cursor:pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+
+      /* ============ STAGE LAYOUT ============ */
+      .stage{
+        display:grid;
+        grid-template-columns: 300px minmax(0,430px) 300px;
+        gap:36px;
+        justify-content:center;
+        align-items:start;
+        padding:40px 24px 56px;
+        max-width:1280px;
+        margin:0 auto;
+      }
+      .side{ padding-top:26px; }
+      .side h1{
+        font-size:30px; line-height:1.12; font-weight:800; letter-spacing:-.02em; margin:0 0 6px;
+      }
+      .side .wordmark{
+        display:flex; align-items:center; gap:10px; margin-bottom:22px;
+      }
+      .wordmark .mark{
+        width:38px; height:38px; border-radius:11px; background:var(--accent);
+        display:grid; place-items:center; color:#fff; font-weight:800; font-size:19px;
+        font-family:"JetBrains Mono",monospace;
+      }
+      .wordmark .name{ font-weight:800; font-size:19px; letter-spacing:-.01em; }
+      .wordmark .tag{ font-size:12px; color:var(--page-ink-dim); font-weight:600; }
+      .side p.lede{ color:var(--page-ink-dim); font-size:14.5px; line-height:1.6; margin:0 0 22px; }
+      .screen-nav{ display:flex; flex-direction:column; gap:6px; }
+      .screen-nav button{
+        display:flex; align-items:center; gap:12px; text-align:left;
+        background:transparent; border:1px solid transparent; color:var(--page-ink);
+        padding:10px 12px; border-radius:12px; font-size:14px; font-weight:600; width:100%;
+      }
+      .screen-nav button:hover{ background:var(--page-panel); }
+      .screen-nav button.active{ background:var(--page-panel); border-color:var(--page-line); }
+      .screen-nav .num{
+        font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:700;
+        width:24px; height:24px; border-radius:7px; display:grid; place-items:center;
+        background:var(--page-panel); border:1px solid var(--page-line); color:var(--page-ink-dim); flex:none;
+      }
+      .screen-nav button.active .num{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      .screen-nav small{ display:block; font-weight:500; color:var(--page-ink-dim); font-size:12px; margin-top:1px; }
+      .side h3{
+        font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--page-ink-dim);
+        margin:0 0 12px; font-weight:800;
+      }
+      .feat{ display:flex; flex-direction:column; gap:14px; }
+      .feat .f{ display:flex; gap:11px; }
+      .feat .f svg{ flex:none; margin-top:2px; }
+      .feat .f b{ display:block; font-size:13.5px; }
+      .feat .f span{ font-size:12.5px; color:var(--page-ink-dim); line-height:1.5; display:block; }
+      .trybox{
+        margin-top:24px; border:1px solid var(--page-line); border-radius:14px; padding:14px 16px;
+        background:var(--page-panel);
+      }
+      .trybox b{ font-size:13px; display:block; margin-bottom:6px; }
+      .trybox ol{ margin:0; padding-left:18px; font-size:12.5px; color:var(--page-ink-dim); line-height:1.75; }
+      .trybox ol b{ display:inline; font-size:12.5px; color:var(--page-ink); }
+
+      /* ============ PHONE ============ */
+      .phone-wrap{ position:sticky; top:24px; }
+      .phone{
+        width:100%; max-width:400px; margin:0 auto;
+        background:#0A0D0B; border-radius:48px; padding:11px;
+        box-shadow:var(--shadow);
+      }
+      .phone-screen{
+        background:var(--app-bg); color:var(--app-ink);
+        border-radius:38px; overflow:hidden;
+        height:min(800px, calc(100vh - 90px)); min-height:560px;
+        display:flex; flex-direction:column; position:relative;
+      }
+      .notch{
+        position:absolute; top:9px; left:50%; transform:translateX(-50%);
+        width:104px; height:24px; background:#0A0D0B; border-radius:14px; z-index:30;
+      }
+      .statusbar{
+        display:flex; justify-content:space-between; align-items:center;
+        padding:12px 26px 4px; font-size:13px; font-weight:700; flex:none;
+      }
+      .statusbar .sicons{ display:flex; gap:6px; align-items:center; color:var(--app-ink); }
+      .apphead{
+        display:flex; align-items:center; gap:10px; padding:10px 18px 8px; flex:none;
+      }
+      .apphead .mark{
+        width:32px; height:32px; border-radius:10px; background:var(--accent); color:#fff;
+        display:grid; place-items:center; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:15px;
+      }
+      .apphead .t{ flex:1; min-width:0; }
+      .apphead .t b{ font-size:16.5px; letter-spacing:-.01em; display:block; line-height:1.1; }
+      .apphead .t span{ font-size:11.5px; color:var(--app-ink-dim); font-weight:600; }
+      .user-av{
+        width:34px; height:34px; border-radius:50%; background:#31473F; color:#DDEEE8;
+        display:grid; place-items:center; font-weight:800; font-size:13px; flex:none;
+      }
+      .screens{ flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+      .screens::-webkit-scrollbar{ display:none; }
+      .screen{ display:none; padding:6px 18px 22px; }
+      .screen.on{ display:block; }
+
+      /* tab bar */
+      .tabbar{
+        flex:none; display:flex; border-top:1px solid var(--app-line);
+        background:var(--app-surface); padding:6px 6px calc(8px + env(safe-area-inset-bottom));
+      }
+      .tabbar button{
+        flex:1; background:none; border:none; color:var(--app-ink-dim);
+        display:flex; flex-direction:column; align-items:center; gap:2px;
+        font-size:10.5px; font-weight:700; padding:6px 2px; border-radius:12px; position:relative;
+        min-height:3rem;
+      }
+      .tabbar button.active{ color:var(--accent); }
+      .tabbar .bdg{
+        position:absolute; top:2px; right:calc(50% - 19px);
+        background:var(--red); color:#fff; font-size:9.5px; font-weight:800;
+        min-width:17px; height:17px; border-radius:9px; display:grid; place-items:center; padding:0 4px;
+      }
+
+      /* ============ SHARED APP COMPONENTS ============ */
+      .greet{ font-size:21px; font-weight:800; letter-spacing:-.02em; margin:6px 0 2px; }
+      .sub{ font-size:13px; color:var(--app-ink-dim); line-height:1.55; margin:0 0 14px; }
+      .card{
+        background:var(--app-surface); border:1px solid var(--app-line);
+        border-radius:18px; padding:14px; margin-bottom:12px;
+      }
+      .card h4{ margin:0 0 4px; font-size:14px; font-weight:800; }
+      .card .hint{ font-size:12px; color:var(--app-ink-dim); line-height:1.5; }
+      .row-between{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+      .pill{
+        display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800;
+        padding:4px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent);
+      }
+      .pill.amber{ background:var(--amber-soft); color:var(--amber); }
+      .pill.red{ background:var(--red-soft); color:var(--red); }
+      .pill.grey{ background:var(--app-surface-2); color:var(--app-ink-dim); }
+      .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
+      .dot.ok{ background:#2E9E5B; } .dot.warn{ background:#E0A83E; } .dot.limit{ background:var(--red); } .dot.idle{ background:#9AA7B1; }
+
+      /* slot grid */
+      .slotgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+      .slot{
+        background:var(--app-surface); border:1px solid var(--app-line); border-radius:16px;
+        padding:12px; text-align:left; width:100%; color:var(--app-ink);
+        display:flex; flex-direction:column; gap:7px; min-height:7.2rem;
+      }
+      .slot:active{ transform:scale(.985); }
+      .slot .top{ display:flex; align-items:flex-start; justify-content:space-between; }
+      .avatar{
+        width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+        color:#fff; font-weight:800; font-size:15px; flex:none;
+      }
+      .slot b{ font-size:14px; line-height:1.15; }
+      .slot .role{ font-size:11.5px; color:var(--app-ink-dim); font-weight:600; line-height:1.3; }
+      .qbar{ height:6px; border-radius:3px; background:var(--app-surface-2); overflow:hidden; }
+      .qbar i{ display:block; height:100%; border-radius:3px; background:var(--accent); transition:width .5s ease; }
+      .qbar i.low{ background:var(--amber); } .qbar i.out{ background:var(--red); }
+      .slot .qmeta{ display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; color:var(--app-ink-dim); }
+      .slot.empty{
+        border-style:dashed; align-items:center; justify-content:center; text-align:center;
+        color:var(--app-ink-dim); background:transparent; gap:4px;
+      }
+      .slot.empty .plus{ font-size:22px; font-weight:400; line-height:1; }
+      .slot.empty b{ color:var(--app-ink-dim); font-size:12.5px; }
+      .slot.empty span{ font-size:11px; line-height:1.4; }
+
+      .btn{
+        border:none; border-radius:12px; padding:10px 14px; font-weight:800; font-size:13px;
+        background:var(--accent); color:var(--accent-ink); min-height:2.6rem;
+      }
+      .btn.ghost{ background:var(--app-surface-2); color:var(--app-ink); }
+      .btn.danger{ background:var(--red-soft); color:var(--red); }
+      .btn.wa{ background:var(--wa); color:#fff; }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; }
+      .btnrow{ display:flex; gap:8px; }
+      .btnrow .btn{ flex:1; }
+
+      .banner{
+        display:flex; gap:11px; align-items:center; border-radius:16px; padding:12px 14px; margin-bottom:12px;
+        background:var(--amber-soft); border:1px solid transparent; width:100%; text-align:left; color:var(--app-ink);
+      }
+      .banner b{ font-size:13.5px; display:block; }
+      .banner .bdesc{ font-size:12px; color:var(--app-ink-dim); line-height:1.45; display:block; }
+      .banner .chev{ margin-left:auto; color:var(--app-ink-dim); flex:none; }
+
+      .quickrow{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+      .quick{
+        background:var(--app-surface); border:1px solid var(--app-line); border-radius:16px;
+        padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:7px;
+        font-size:11.5px; font-weight:800; color:var(--app-ink); min-height:4.6rem; justify-content:center;
+      }
+      .quick .ic{ width:34px; height:34px; border-radius:11px; display:grid; place-items:center; }
+
+      /* ============ CHAT ============ */
+      .agentrail{ display:flex; gap:10px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none; }
+      .agentrail::-webkit-scrollbar{ display:none; }
+      .agentchip{ display:flex; flex-direction:column; align-items:center; gap:4px; background:none; border:none; flex:none; width:58px; padding:4px 0; color:var(--app-ink-dim); }
+      .agentchip .avatar{ border:2px solid transparent; position:relative; }
+      .agentchip.active .avatar{ border-color:var(--accent); box-shadow:0 0 0 2px var(--app-bg), 0 0 0 4px var(--accent); }
+      .agentchip span{ font-size:10.5px; font-weight:700; max-width:58px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .agentchip.active span{ color:var(--app-ink); }
+      .agentchip .mini-dot{ position:absolute; bottom:-1px; right:-1px; width:11px; height:11px; border-radius:50%; border:2px solid var(--app-bg); }
+      .modebar{ display:flex; gap:8px; margin-bottom:10px; }
+      .modebar button{
+        flex:1; border:1px solid var(--app-line); background:var(--app-surface); color:var(--app-ink-dim);
+        border-radius:999px; font-size:12px; font-weight:800; padding:8px; min-height:2.4rem;
+      }
+      .modebar button.active{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+      .chatlog{ display:flex; flex-direction:column; gap:10px; padding-bottom:8px; }
+      .msg{ max-width:86%; padding:10px 13px; border-radius:16px; font-size:13.5px; line-height:1.55; }
+      .msg.me{ align-self:flex-end; background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:5px; }
+      .msg.ai{ align-self:flex-start; background:var(--app-surface); border:1px solid var(--app-line); border-bottom-left-radius:5px; }
+      .msg .who{ display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800; margin-bottom:4px; }
+      .msg .who .avatar{ width:18px; height:18px; border-radius:6px; font-size:9px; }
+      .msg.system{
+        align-self:center; max-width:94%; background:var(--amber-soft); color:var(--app-ink);
+        font-size:12px; font-weight:600; text-align:center; border-radius:12px;
+      }
+      .msg.consensus{ align-self:stretch; max-width:100%; background:var(--accent-soft); border:1px solid var(--accent); }
+      .msg.consensus b.t{ color:var(--accent); font-size:12px; letter-spacing:.04em; }
+      .msg.system .askrow{ display:flex; gap:7px; margin-top:9px; }
+      .msg.system .askrow button{
+        flex:1; border:1px solid var(--app-line); border-radius:9px; padding:8px 6px;
+        font-weight:800; font-size:12px; background:var(--accent); color:var(--accent-ink); min-height:2.4rem;
+      }
+      .msg.system .askrow button.alt{ background:var(--app-surface); color:var(--app-ink); }
+      .msg.system .askrow button:disabled{ opacity:.45; cursor:default; }
+      .archrow{ display:flex; align-items:center; gap:10px; padding-top:4px; }
+      .archrow .avatar{ width:32px; height:32px; border-radius:10px; font-size:12px; }
+      .archrow .t{ flex:1; min-width:0; }
+      .archrow .t b{ font-size:13px; display:block; }
+      .archrow .t span{ font-size:11.5px; color:var(--app-ink-dim); font-weight:600; display:block; line-height:1.4; }
+      .typing{ display:inline-flex; gap:4px; padding:4px 0 2px; }
+      .typing i{ width:6px; height:6px; border-radius:50%; background:var(--app-ink-dim); animation:blink 1s infinite; }
+      .typing i:nth-child(2){ animation-delay:.18s; } .typing i:nth-child(3){ animation-delay:.36s; }
+      @keyframes blink{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
+      @media (prefers-reduced-motion: reduce){ .typing i{ animation:none; } .slot:active{ transform:none; } }
+      .composer{
+        flex:none; display:flex; gap:8px; align-items:center; padding:8px 14px calc(10px + env(safe-area-inset-bottom));
+        border-top:1px solid var(--app-line); background:var(--app-surface);
+      }
+      .composer input{
+        flex:1; border:1px solid var(--app-line); background:var(--app-bg); color:var(--app-ink);
+        border-radius:999px; padding:10px 15px; font-size:16px; font-family:inherit; min-height:2.7rem; min-width:0;
+      }
+      .composer input:focus{ outline:2px solid var(--accent); outline-offset:-1px; }
+      .composer .send{
+        width:44px; height:44px; border-radius:50%; border:none; background:var(--accent); color:var(--accent-ink);
+        display:grid; place-items:center; flex:none;
+      }
+      .chatwrap{ display:none; flex-direction:column; height:100%; }
+      .chatwrap.on{ display:flex; }
+      .chatwrap .screens{ padding:0; }
+      .chatwrap .screen{ padding-top:2px; height:100%; display:flex; flex-direction:column; }
+      .chat-scroll{ flex:1; overflow-y:auto; scrollbar-width:none; padding-bottom:6px; }
+      .chat-scroll::-webkit-scrollbar{ display:none; }
+
+      /* ============ CONNECTORS ============ */
+      .conn{
+        background:var(--app-surface); border:1px solid var(--app-line); border-radius:16px;
+        margin-bottom:10px; overflow:hidden;
+      }
+      .conn-head{ display:flex; align-items:center; gap:11px; padding:13px 14px; width:100%; background:none; border:none; text-align:left; color:var(--app-ink); }
+      .conn-ic{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex:none; background:#FFFFFF; border:1px solid var(--app-line); overflow:hidden; }
+      .conn-ic svg{ width:29px; height:29px; display:block; }
+      .conn-ic.sm{ width:32px; height:32px; border-radius:9px; }
+      .conn-ic.sm svg{ width:21px; height:21px; }
+      .conn-head .t{ flex:1; min-width:0; }
+      .conn-head b{ font-size:14px; display:block; }
+      .conn-head span{ font-size:11.5px; color:var(--app-ink-dim); font-weight:600; display:block; }
+      .conn-body{ display:none; border-top:1px solid var(--app-line); padding:12px 14px 14px; }
+      .conn.open .conn-body{ display:block; }
+      .conn-body .lbl{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--app-ink-dim); margin-bottom:8px; }
+      .permrow{ display:flex; align-items:center; gap:8px; padding:6px 0; }
+      .permrow .avatar{ width:26px; height:26px; border-radius:8px; font-size:11px; }
+      .permrow .nm{ flex:1; font-size:12.5px; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .seg{ display:flex; background:var(--app-surface-2); border-radius:9px; padding:2px; flex:none; }
+      .seg button{
+        border:none; background:none; font-size:10.5px; font-weight:800; padding:5px 8px; border-radius:7px;
+        color:var(--app-ink-dim); min-height:1.9rem;
+      }
+      .seg button.on{ background:var(--app-surface); color:var(--accent); box-shadow:0 1px 4px rgba(0,0,0,.15); }
+      .vault{
+        display:flex; gap:11px; background:#14201B; color:#DDEEE8; border-radius:16px; padding:14px; margin-bottom:12px;
+      }
+      @media (prefers-color-scheme: dark){ .vault{ background:#0C1512; border:1px solid var(--app-line); } }
+      .vault b{ font-size:13.5px; display:block; margin-bottom:2px; }
+      .vault span{ font-size:12px; line-height:1.55; color:#A9C4B8; display:block; }
+
+      /* ============ APPROVALS ============ */
+      .appr{
+        background:var(--app-surface); border:1px solid var(--app-line); border-radius:16px; padding:13px 14px; margin-bottom:10px;
+      }
+      .appr .hd{ display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+      .appr .hd .avatar{ width:30px; height:30px; border-radius:9px; font-size:12px; }
+      .appr .hd b{ font-size:13.5px; flex:1; }
+      .appr .hd time{ font-size:11px; color:var(--app-ink-dim); font-weight:700; }
+      .appr p{ margin:0 0 6px; font-size:13px; line-height:1.55; }
+      .appr .detail{
+        font-family:"JetBrains Mono",monospace; font-size:11px; background:var(--app-surface-2);
+        border-radius:9px; padding:8px 10px; margin-bottom:10px; word-break:break-word; line-height:1.6;
+      }
+      .empty-state{ text-align:center; padding:34px 20px; color:var(--app-ink-dim); }
+      .empty-state b{ color:var(--app-ink); display:block; font-size:15px; margin-bottom:4px; }
+      .empty-state span{ font-size:12.5px; line-height:1.55; display:block; }
+
+      /* ============ LAINNYA / WHATSAPP / WIDGET ============ */
+      .menurow{
+        display:flex; align-items:center; gap:12px; width:100%; background:var(--app-surface);
+        border:1px solid var(--app-line); border-radius:16px; padding:13px 14px; margin-bottom:10px;
+        text-align:left; color:var(--app-ink);
+      }
+      .menurow .ic{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:none; }
+      .menurow b{ font-size:14px; display:block; }
+      .menurow span{ font-size:12px; color:var(--app-ink-dim); font-weight:600; display:block; line-height:1.4; }
+      .menurow .chev{ margin-left:auto; color:var(--app-ink-dim); flex:none; }
+      .subview{ display:none; }
+      .subview.on{ display:block; }
+      .backbtn{
+        display:inline-flex; align-items:center; gap:6px; background:none; border:none; color:var(--accent);
+        font-weight:800; font-size:13px; padding:6px 2px; margin-bottom:8px; min-height:2.4rem;
+      }
+      .wa-phone{
+        background:#0B141A; border-radius:20px; padding:12px; margin-bottom:12px;
+      }
+      .wa-head{ display:flex; align-items:center; gap:9px; padding:2px 4px 10px; color:#E9EDEF; }
+      .wa-head .avatar{ width:32px; height:32px; border-radius:50%; font-size:12px; }
+      .wa-head b{ font-size:13.5px; display:block; line-height:1.1; }
+      .wa-head span{ font-size:11px; color:#8696A0; }
+      .wa-log{ display:flex; flex-direction:column; gap:7px; background:#0B141A; padding:2px; }
+      .wa-msg{ max-width:85%; font-size:12.5px; line-height:1.5; padding:8px 10px; border-radius:9px; color:#E9EDEF; }
+      .wa-msg.me{ align-self:flex-end; background:#005C4B; border-top-right-radius:2px; }
+      .wa-msg.ai{ align-self:flex-start; background:#1F2C34; border-top-left-radius:2px; }
+      .wa-msg .cmd{ font-family:"JetBrains Mono",monospace; color:#7FE3B1; font-weight:700; }
+      .wa-msg time{ display:block; text-align:right; font-size:9.5px; color:#8696A0; margin-top:2px; }
+      .wa-compose{ display:flex; gap:7px; margin-top:10px; }
+      .wa-compose input{
+        flex:1; background:#1F2C34; border:none; border-radius:999px; color:#E9EDEF;
+        padding:9px 14px; font-size:16px; font-family:inherit; min-width:0; min-height:2.6rem;
+      }
+      .wa-compose button{ width:42px; height:42px; border-radius:50%; border:none; background:#00A884; color:#fff; display:grid; place-items:center; flex:none; }
+
+      /* ============ PENGATURAN / TEMA ============ */
+      .theme-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      .theme-card{
+        border:1.5px solid var(--app-line); background:var(--app-surface); border-radius:16px;
+        padding:11px; text-align:left; width:100%; color:var(--app-ink); position:relative;
+        display:flex; flex-direction:column; gap:8px; min-height:6.4rem;
+      }
+      .theme-card.active{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+      .theme-card .swatches{ display:flex; gap:5px; }
+      .theme-card .sw{ width:26px; height:26px; border-radius:50%; border:2px solid rgba(0,0,0,.08); flex:none; }
+      .theme-card .sw.main{ width:34px; height:34px; }
+      .theme-card b{ font-size:13px; line-height:1.2; display:block; }
+      .theme-card span.desc{ font-size:11px; color:var(--app-ink-dim); font-weight:600; line-height:1.4; display:block; }
+      .theme-card .check{
+        position:absolute; top:9px; right:9px; width:21px; height:21px; border-radius:50%;
+        background:var(--accent); color:var(--accent-ink); display:none; place-items:center;
+      }
+      .theme-card.active .check{ display:grid; }
+      .theme-card .mode-tag{
+        display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:800;
+        letter-spacing:.04em; text-transform:uppercase; padding:3px 7px; border-radius:999px;
+        background:#1C2430; color:#CBD6E2; align-self:flex-start;
+      }
+      .theme-card .mode-tag.light{ background:var(--app-surface-2); color:var(--app-ink-dim); }
+      .theme-preview{
+        border:1px solid var(--app-line); border-radius:14px; padding:12px; margin-top:12px;
+        background:var(--app-bg);
+      }
+      .theme-preview .pv-head{ display:flex; align-items:center; gap:8px; margin-bottom:9px; }
+      .theme-preview .pv-dot{ width:28px; height:28px; border-radius:9px; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-weight:800; font-size:12px; font-family:"JetBrains Mono",monospace; }
+      .theme-preview .pv-bubble{ background:var(--accent); color:var(--accent-ink); border-radius:13px; border-bottom-right-radius:4px; padding:8px 11px; font-size:12px; line-height:1.5; max-width:88%; margin-left:auto; }
+      .theme-preview .pv-chiprow{ display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; }
+      .setrow{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--app-line); }
+      .setrow:first-of-type{ border-top:none; }
+      .setrow .t{ flex:1; min-width:0; }
+      .setrow .t b{ font-size:13px; display:block; }
+      .setrow .t span{ font-size:11.5px; color:var(--app-ink-dim); font-weight:600; line-height:1.4; display:block; }
+
+      .homescreen{
+        border-radius:20px; padding:14px; margin-bottom:12px;
+        background:linear-gradient(160deg,#274156 0%,#16222E 70%);
+        display:flex; flex-direction:column; gap:12px;
+      }
+      .widget{
+        background:rgba(16,24,20,.88); border:1px solid rgba(255,255,255,.14); border-radius:18px;
+        padding:12px 13px; color:#EDF3EF;
+      }
+      .widget .wlbl{ font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#8FB8A9; margin-bottom:8px; display:flex; justify-content:space-between; }
+      .widget .wavrow{ display:flex; gap:9px; }
+      .widget .wav{
+        width:40px; height:40px; border-radius:50%; display:grid; place-items:center; color:#fff;
+        font-weight:800; font-size:13px; border:2px solid transparent; background:none; padding:0; position:relative;
+      }
+      .widget .wav.sel{ border-color:#fff; }
+      .widget .wav i{ position:absolute; bottom:-1px; right:-1px; width:10px; height:10px; border-radius:50%; border:2px solid #101815; }
+      .widget .wask{ display:flex; gap:7px; }
+      .widget .wask input{
+        flex:1; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:999px;
+        color:#fff; padding:8px 13px; font-size:16px; font-family:inherit; min-width:0; min-height:2.5rem;
+      }
+      .widget .wask input::placeholder{ color:#9DB4AA; }
+      .widget .wask button{ border:none; background:var(--accent); color:#fff; border-radius:999px; padding:0 15px; font-weight:800; font-size:12.5px; }
+      .widget .wans{ display:none; margin-top:9px; font-size:12.5px; line-height:1.55; background:rgba(255,255,255,.08); border-radius:11px; padding:9px 11px; }
+      .widget .wans.on{ display:block; }
+      .widget .wdots{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; }
+      .widget .wdots .wd{ width:14px; height:14px; border-radius:50%; }
+      .widget .wcap{ font-size:11px; color:#9DB4AA; margin-top:7px; line-height:1.5; }
+
+      /* ============ SUARA: MIKROFON & MODE NGOBROL DUA ARAH ============ */
+      .mic-btn{
+        width:44px; height:44px; border-radius:50%; border:1px solid var(--app-line);
+        background:var(--app-bg); color:var(--app-ink-dim); display:grid; place-items:center; flex:none; position:relative;
+      }
+      .mic-btn.listening{ background:var(--red); border-color:var(--red); color:#fff; animation:micPulse 1.1s ease-in-out infinite; }
+      .mic-btn.speaking{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+      @keyframes micPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(194,67,43,.45);} 50%{ box-shadow:0 0 0 9px rgba(194,67,43,0);} }
+      @media (prefers-reduced-motion: reduce){ .mic-btn.listening{ animation:none; } .voice-orb{ animation:none !important; } .wave i{ animation:none !important; } }
+      .wa-compose .mic-btn{ width:42px; height:42px; background:#1F2C34; border-color:#2A3942; color:#AEBAC1; }
+      .wa-compose .mic-btn.listening{ background:#C2432B; border-color:#C2432B; color:#fff; }
+      .widget .wask .mic-btn{ width:40px; height:40px; background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.18); color:#fff; border-radius:50%; }
+      .voice-panel{
+        display:none; margin:0 0 10px; border-radius:18px; padding:16px 14px 13px; text-align:center;
+        background:var(--app-surface); border:1.5px solid var(--accent);
+      }
+      .voice-panel.on{ display:block; }
+      .voice-orb{
+        width:76px; height:76px; border-radius:50%; margin:2px auto 10px; display:grid; place-items:center;
+        background:var(--accent); color:var(--accent-ink); transition:transform .3s ease;
+      }
+      .voice-panel.listening .voice-orb{ background:var(--red); color:#fff; animation:orbPulse 1.2s ease-in-out infinite; }
+      .voice-panel.speaking .voice-orb{ animation:orbPulse 1s ease-in-out infinite; }
+      @keyframes orbPulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.07);} }
+      .wave{ display:flex; gap:4px; justify-content:center; align-items:center; height:22px; margin:6px 0 2px; }
+      .wave i{ width:4px; border-radius:2px; background:var(--accent); height:8px; }
+      .voice-panel.listening .wave i, .voice-panel.speaking .wave i{ animation:waveAnim .7s ease-in-out infinite; }
+      .wave i:nth-child(2){ animation-delay:.1s; } .wave i:nth-child(3){ animation-delay:.2s; } .wave i:nth-child(4){ animation-delay:.3s; } .wave i:nth-child(5){ animation-delay:.15s; } .wave i:nth-child(6){ animation-delay:.25s; } .wave i:nth-child(7){ animation-delay:.05s; }
+      @keyframes waveAnim{ 0%,100%{ height:7px; } 50%{ height:20px; } }
+      .voice-status{ font-size:13.5px; font-weight:800; margin:0; }
+      .voice-live{ font-size:12.5px; color:var(--app-ink-dim); line-height:1.55; min-height:2.4em; margin:4px 4px 10px; font-style:italic; }
+      .voice-actions{ display:flex; gap:8px; }
+      .voice-actions .btn{ flex:1; }
+      .msg .speak-btn{
+        margin-left:auto; border:none; background:var(--app-surface-2); color:var(--app-ink-dim);
+        width:26px; height:26px; border-radius:50%; display:inline-grid; place-items:center; flex:none; min-height:0; padding:0;
+      }
+      .msg .speak-btn.playing{ background:var(--accent); color:var(--accent-ink); }
+      .msg.me .speak-btn{ display:none; }
+
+      /* Geser ikon mikrofon ke atas → Mode Ngobrol dua arah */
+      .mic-btn{ touch-action:none; transition:transform .18s ease; }
+      .mic-btn.dragging{ transition:none; }
+      .mic-btn.slide-ready{ background:var(--accent) !important; border-color:var(--accent) !important; color:var(--accent-ink) !important; box-shadow:0 10px 22px rgba(0,0,0,.28); }
+      .composer, .wa-compose, .widget .wask{ position:relative; }
+      .slide-hint{
+        position:absolute; left:50%; bottom:calc(100% + 10px); transform:translate(-50%,6px);
+        background:#14201B; color:#EAF3EE; font-size:11.5px; font-weight:800; letter-spacing:.01em;
+        padding:7px 13px; border-radius:999px; white-space:nowrap; z-index:6;
+        opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease;
+        box-shadow:0 10px 24px rgba(0,0,0,.3);
+      }
+      .slide-hint.on{ opacity:1; transform:translate(-50%,0); }
+      .wa-compose .mic-btn.speaking{ background:#00A884; border-color:#00A884; color:#fff; }
+      .widget .wask .mic-btn.speaking{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+      /* ============ MASKOT DEKI — dinamis seperti konsep maskot Muse AI ============ */
+      /* State disimpan di .phone-screen[data-mascot="..."] agar maskot panggung & maskot melayang selalu sinkron */
+      .mascot-svg{ display:block; overflow:visible; }
+      .m-shadow{ fill:rgba(0,0,0,.14); }
+      .m-float{ animation:mFloat 3.2s ease-in-out infinite; transform-origin:60px 64px; }
+      @keyframes mFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-4px);} }
+      .m-antenna{ stroke:var(--mascot-accent, var(--accent)); stroke-width:3.4; stroke-linecap:round; }
+      .m-antenna-orb{ fill:var(--amber); animation:mOrb 2.4s ease-in-out infinite; }
+      @keyframes mOrb{ 0%,100%{ opacity:1;} 50%{ opacity:.45;} }
+      .m-body-shape{ fill:var(--mascot-accent, var(--accent)); transition:fill .4s ease; }
+      .m-belly{ fill:rgba(255,255,255,.22); }
+      .m-arm{ fill:none; stroke:var(--mascot-accent, var(--accent)); stroke-width:5; stroke-linecap:round; }
+      .mascot-holder{ display:block; line-height:0; }
+      .perm-glasses{ display:block; }
+      .m-arm.right{ transform-origin:92px 62px; }
+      .m-cheek{ fill:rgba(255,120,110,.38); }
+      .eye-ball{ fill:#14201B; }
+      .eye-hi{ fill:#fff; }
+      .m-eyes{ animation:mBlink 4.6s infinite; transform-origin:60px 56px; }
+      @keyframes mBlink{ 0%,92%,100%{ transform:scaleY(1);} 95%{ transform:scaleY(.08);} }
+      .eye-closed{ display:none; fill:none; stroke:#14201B; stroke-width:2.6; stroke-linecap:round; }
+      .m-mouth{ display:none; fill:none; stroke:#14201B; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; }
+      .mouth-smile{ display:block; }
+      .mouth-o{ fill:#14201B; stroke:none; }
+      .m-acc{ display:none; }
+      /* — state: happy — */
+      .phone-screen[data-mascot="happy"] .m-float{ animation:mJump .7s ease-in-out infinite; }
+      @keyframes mJump{ 0%,100%{ transform:translateY(0) scale(1,1);} 30%{ transform:translateY(-9px) scale(.97,1.04);} 55%{ transform:translateY(0) scale(1.05,.94);} }
+      .phone-screen[data-mascot="happy"] .mouth-smile{ stroke-width:3.4; }
+      .phone-screen[data-mascot="happy"] .m-arm.right{ animation:mWave .55s ease-in-out infinite; }
+      @keyframes mWave{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(-26deg);} }
+      .phone-screen[data-mascot="happy"] .acc-stars{ display:block; animation:mOrb 1s ease-in-out infinite; }
+      /* — state: thinking — */
+      .phone-screen[data-mascot="thinking"] .mouth-smile{ display:none; }
+      .phone-screen[data-mascot="thinking"] .mouth-o{ display:block; }
+      .phone-screen[data-mascot="thinking"] .m-eyes{ transform:translateY(-2.5px); animation:none; }
+      .phone-screen[data-mascot="thinking"] .acc-thought{ display:block; }
+      .phone-screen[data-mascot="thinking"] .acc-thought circle{ animation:mDot 1s ease-in-out infinite; }
+      .phone-screen[data-mascot="thinking"] .acc-thought circle:nth-child(2){ animation-delay:.18s; }
+      .phone-screen[data-mascot="thinking"] .acc-thought circle:nth-child(3){ animation-delay:.36s; }
+      @keyframes mDot{ 0%,100%{ transform:translateY(0); opacity:.45;} 50%{ transform:translateY(-3.5px); opacity:1;} }
+      .phone-screen[data-mascot="thinking"] .m-antenna-orb{ animation:mOrb .7s ease-in-out infinite; }
+      /* — state: listening — */
+      .phone-screen[data-mascot="listening"] .acc-phones{ display:block; }
+      .phone-screen[data-mascot="listening"] .acc-rings{ display:block; }
+      .phone-screen[data-mascot="listening"] .acc-rings circle{ fill:none; stroke:var(--mascot-accent, var(--accent)); stroke-width:2; animation:mRing 1.5s ease-out infinite; transform-origin:60px 60px; }
+      .phone-screen[data-mascot="listening"] .acc-rings circle:nth-child(2){ animation-delay:.5s; }
+      @keyframes mRing{ 0%{ transform:scale(.62); opacity:.8;} 100%{ transform:scale(1.18); opacity:0;} }
+      .phone-screen[data-mascot="listening"] .m-float{ animation:mFloat 1.6s ease-in-out infinite; }
+      /* — state: speaking — */
+      .phone-screen[data-mascot="speaking"] .mouth-smile{ display:none; }
+      .phone-screen[data-mascot="speaking"] .mouth-talk{ display:block; fill:#14201B; stroke:none; animation:mTalk .34s ease-in-out infinite; transform-origin:60px 70px; }
+      @keyframes mTalk{ 0%,100%{ transform:scaleY(.45);} 50%{ transform:scaleY(1.15);} }
+      .phone-screen[data-mascot="speaking"] .acc-waves{ display:block; }
+      .phone-screen[data-mascot="speaking"] .acc-waves path{ fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linecap:round; animation:mOrb .5s ease-in-out infinite; }
+      /* — state: working — */
+      .phone-screen[data-mascot="working"] .mouth-smile{ display:none; }
+      .phone-screen[data-mascot="working"] .mouth-flat{ display:block; }
+      .phone-screen[data-mascot="working"] .acc-glasses{ display:block; }
+      .phone-screen[data-mascot="working"] .m-float{ animation:mFloat 2s ease-in-out infinite; }
+      /* — state: alert — */
+      .phone-screen[data-mascot="alert"] .mouth-smile{ display:none; }
+      .phone-screen[data-mascot="alert"] .mouth-worry{ display:block; }
+      .phone-screen[data-mascot="alert"] .acc-sweat{ display:block; animation:mDot 1.1s ease-in-out infinite; }
+      .phone-screen[data-mascot="alert"] .m-float{ animation:mShake 2.6s ease-in-out infinite; }
+      @keyframes mShake{ 0%,86%,100%{ transform:translateX(0);} 89%{ transform:translateX(-2.5px);} 92%{ transform:translateX(2.5px);} 95%{ transform:translateX(-2px);} 98%{ transform:translateX(1.5px);} }
+      .phone-screen[data-mascot="alert"] .m-antenna-orb{ fill:var(--red); animation:mOrb .6s ease-in-out infinite; }
+      /* — state: sleep — */
+      .phone-screen[data-mascot="sleep"] .m-eyes .m-eye-open{ display:none; }
+      .phone-screen[data-mascot="sleep"] .eye-closed{ display:block; }
+      .phone-screen[data-mascot="sleep"] .m-eyes{ animation:none; }
+      .phone-screen[data-mascot="sleep"] .mouth-smile{ display:none; }
+      .phone-screen[data-mascot="sleep"] .mouth-o{ display:block; transform:scale(.6); transform-origin:60px 70px; }
+      .phone-screen[data-mascot="sleep"] .acc-zzz{ display:block; }
+      .phone-screen[data-mascot="sleep"] .acc-zzz text{ animation:mZzz 2.2s ease-in-out infinite; }
+      .phone-screen[data-mascot="sleep"] .acc-zzz text:nth-child(2){ animation-delay:.5s; }
+      @keyframes mZzz{ 0%,100%{ transform:translateY(0); opacity:.55;} 50%{ transform:translateY(-4px); opacity:1;} }
+      .phone-screen[data-mascot="sleep"] .m-float{ animation:mFloat 4.6s ease-in-out infinite; }
+      .phone-screen[data-mascot="sleep"] .m-antenna-orb{ animation:none; opacity:.35; }
+      /* — state: love (reaksi ketukan) — */
+      .phone-screen[data-mascot="love"] .acc-hearts{ display:block; }
+      .phone-screen[data-mascot="love"] .acc-hearts path{ animation:mDot 1s ease-in-out infinite; }
+      .phone-screen[data-mascot="love"] .m-cheek{ fill:rgba(255,90,90,.6); }
+      .phone-screen[data-mascot="love"] .m-float{ animation:mJump .8s ease-in-out infinite; }
+      /* Panggung maskot di Beranda */
+      .mascot-stage{
+        border-radius:20px; padding:16px 14px 13px; margin-bottom:12px; text-align:center;
+        background:var(--accent-soft); border:1px solid var(--app-line); position:relative; overflow:hidden;
+      }
+      .mascot-stage .mascot-btn{ width:132px; height:132px; }
+      .mascot-btn{
+        background:none; border:none; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent;
+        transition:transform .15s ease; min-height:0;
+      }
+      .mascot-btn:active{ transform:scale(.93); }
+      .mascot-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:50%; }
+      .mascot-status{
+        display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800;
+        background:var(--app-surface); color:var(--accent); border:1px solid var(--app-line);
+        padding:5px 11px; border-radius:999px; margin-top:2px;
+      }
+      .mascot-status .live-dot{ width:7px; height:7px; border-radius:50%; background:#2E9E5B; animation:mOrb 1.6s ease-in-out infinite; flex:none; }
+      .phone-screen[data-mascot="alert"] .mascot-status .live-dot{ background:var(--red); }
+      .phone-screen[data-mascot="sleep"] .mascot-status .live-dot{ background:#9AA7B1; animation:none; }
+      .mascot-desc{ font-size:12.5px; color:var(--app-ink-dim); line-height:1.55; margin:8px 6px 2px; min-height:2.5em; }
+      .mascot-desc b{ color:var(--app-ink); }
+      .mascot-hint{ font-size:11px; font-weight:700; color:var(--app-ink-dim); margin:4px 0 0; }
+      /* Maskot melayang — mengikuti semua layar, bisa diseret; keterangan aktivitas di bawah robot */
+      .mascot-float{
+        position:absolute; right:10px; bottom:88px; z-index:26;
+        display:flex; flex-direction:column; align-items:center; gap:5px;
+        width:118px; pointer-events:none; cursor:grab; touch-action:none;
+        user-select:none; -webkit-user-select:none;
+      }
+      .mascot-float.dragging{ cursor:grabbing; }
+      .mascot-float .mascot-btn{ width:62px; height:62px; pointer-events:auto; filter:drop-shadow(0 8px 16px rgba(0,0,0,.28)); flex:none; cursor:grab; }
+      .mascot-float.dragging .mascot-btn{ cursor:grabbing; }
+      .mascot-activity{
+        width:100%; text-align:center; background:#14201B; color:#EAF3EE;
+        border-radius:12px; padding:6px 8px 7px;
+        box-shadow:0 8px 20px rgba(0,0,0,.28); pointer-events:none;
+      }
+      @media (prefers-color-scheme: dark){ .mascot-activity{ background:#EAF3EE; color:#14201B; } }
+      .mascot-activity .ma-status{ font-size:11px; font-weight:800; display:block; line-height:1.3; }
+      .mascot-activity .ma-desc{ font-size:10px; opacity:.85; line-height:1.4; margin-top:2px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+      /* Transisi tulisan aktivitas saat berganti kegiatan */
+      @keyframes maSwap{ 0%{ opacity:0; transform:translateY(5px); } 100%{ opacity:1; transform:translateY(0); } }
+      .mascot-activity.swap .ma-status{ animation:maSwap .38s ease both; }
+      .mascot-activity.swap .ma-desc{ animation:maSwap .38s ease .06s both; }
+      @media (prefers-reduced-motion: reduce){ .mascot-activity.swap .ma-status, .mascot-activity.swap .ma-desc{ animation:none; } }
+      .phone-screen.mascot-hidden .mascot-float{ display:none; }
+      /* Di Chat, robot melayang di atas area composer agar tidak menutupi tombol kirim */
+      .phone-screen[data-screen="chat"] .mascot-float{ bottom:148px; }
+      /* Galeri pemilih robot di Pengaturan + chip pemilih di panggung Beranda */
+      .robot-grid{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px; }
+      .robot-card{
+        border:1.5px solid var(--app-line); background:var(--app-surface); border-radius:16px;
+        padding:9px; text-align:left; width:100%; color:var(--app-ink); position:relative;
+        display:flex; flex-direction:column; gap:5px; min-height:8.4rem;
+      }
+      .robot-card.active{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+      .robot-card .r-num{
+        position:absolute; top:8px; left:8px; z-index:2; background:#14201B; color:#EAF3EE;
+        font-size:10px; font-weight:800; letter-spacing:.04em; padding:3px 8px; border-radius:999px;
+      }
+      .robot-card .r-check{
+        position:absolute; top:8px; right:8px; z-index:2; width:21px; height:21px; border-radius:50%;
+        background:var(--accent); color:var(--accent-ink); display:none; place-items:center;
+      }
+      .robot-card.active .r-check{ display:grid; }
+      .robot-card .r-stage{ display:grid; place-items:center; background:var(--app-bg); border-radius:12px; padding:8px 0 4px; overflow:hidden; }
+      .robot-card .mascot-svg{ overflow:hidden; }
+      .robot-card b{ font-size:13.5px; line-height:1.2; }
+      .robot-card .r-desc{ font-size:11px; color:var(--app-ink-dim); font-weight:600; line-height:1.45; }
+      .robot-chips{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:11px; }
+      .robot-chips button{
+        border:1px solid var(--app-line); background:var(--app-surface); color:var(--app-ink-dim);
+        border-radius:999px; font-size:11px; font-weight:800; padding:6px 11px; min-height:2rem;
+      }
+      .robot-chips button.on{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+      /* Galeri ekspresi di Pengaturan */
+      .expr-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:10px; }
+      .expr-grid button{
+        border:1px solid var(--app-line); background:var(--app-bg); color:var(--app-ink);
+        border-radius:12px; padding:8px 3px 6px; font-size:10.5px; font-weight:800; min-height:3.4rem;
+        display:flex; flex-direction:column; align-items:center; gap:1px;
+      }
+      .expr-grid button .ex-face{ font-size:17px; line-height:1.15; font-weight:400; }
+      .expr-grid button.on{ border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+      @media (prefers-reduced-motion: reduce){
+        .m-float, .m-eyes, .m-antenna-orb, .mascot-status .live-dot{ animation:none !important; }
+        .phone-screen[data-mascot="happy"] .m-float, .phone-screen[data-mascot="love"] .m-float,
+        .phone-screen[data-mascot="alert"] .m-float{ animation:none !important; }
+      }
+
+      /* ============ CHAT BERSIH ala Muse AI: tanpa kartu berat, banyak ruang lega ============ */
+      .chatwrap .agentrail{ padding:2px 2px 6px; gap:8px; }
+      .chatwrap .agentchip{ width:46px; padding:2px 0; }
+      .chatwrap .agentchip .avatar{ width:32px; height:32px; border-radius:50%; font-size:12px; }
+      .chatwrap .modebar{ margin-bottom:4px; }
+      .chatwrap .modebar button{ border:none; background:transparent; color:var(--app-ink-dim); border-radius:8px; min-height:2rem; padding:5px; }
+      .chatwrap .modebar button.active{ background:var(--app-surface-2); color:var(--app-ink); }
+      .chatlog{ gap:16px; }
+      .msg.ai{ background:transparent; border:none; max-width:95%; padding:6px 2px; border-radius:0; }
+      .msg.ai.consensus{ background:var(--accent-soft); border:1px solid var(--accent); border-radius:16px; padding:10px 13px; }
+      .msg.me{ max-width:80%; }
+
+
+      /* toast */
+      .toast{
+        position:absolute; left:50%; bottom:96px; transform:translate(-50%,16px);
+        background:#14201B; color:#EAF3EE; font-size:12.5px; font-weight:700; line-height:1.45;
+        padding:11px 15px; border-radius:13px; max-width:86%; text-align:center;
+        opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:40;
+        box-shadow:0 12px 30px rgba(0,0,0,.35);
+      }
+      .toast.on{ opacity:1; transform:translate(-50%,0); }
+      @media (prefers-color-scheme: dark){ .toast{ background:#EAF3EE; color:#14201B; } }
+
+      .foot-note{ font-size:11.5px; color:var(--page-ink-dim); line-height:1.6; margin-top:18px; }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width:1080px){
+        .stage{ grid-template-columns:minmax(0,430px); padding:18px 10px 30px; gap:0; }
+        .side{ display:none; }
+        .phone-wrap{ position:static; }
+        .phone{ background:none; padding:0; box-shadow:none; border-radius:0; max-width:430px; }
+        .phone-screen{ border-radius:0; height:calc(100dvh - 36px); min-height:520px; }
+        .notch{ display:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+
+      <!-- ===== LEFT PANEL ===== -->
+      <aside class="side">
+        <div class="wordmark">
+          <div class="mark">M</div>
+          <div>
+            <div class="name">MuseDeck</div>
+            <div class="tag">Aplikasi Android · Tahap 1 (v0.1.0)</div>
+          </div>
+        </div>
+        <h1>Satu hub,<br />sepuluh agen.</h1>
+        <p class="lede" style="margin-top:12px;">
+          Aplikasi multi-agen: maksimal 10 slot agen dalam satu aplikasi,
+          dengan konektor yang dipasang sekali di Connector Broker lalu dipakai bersama
+          sesuai izin tiap agen.
+        </p>
+        <h3>Layar aplikasi</h3>
+        <nav class="screen-nav" id="screenNav">
+          <button data-goto="beranda" class="active"><span class="num">01</span><span>Beranda<small>Grid 10 slot, kuota &amp; failover</small></span></button>
+          <button data-goto="chat"><span class="num">02</span><span>Chat, Dewan &amp; Ngobrol Suara<small>Tekan lama + geser mikrofon ke atas — ngobrol dua arah suara RD</small></span></button>
+          <button data-goto="konektor"><span class="num">03</span><span>Connector Broker<small>Pasang sekali, izin per agen</small></span></button>
+          <button data-goto="persetujuan"><span class="num">04</span><span>Pusat Persetujuan<small>Antrean aksi tulis semua agen</small></span></button>
+          <button data-goto="lainnya"><span class="num">05</span><span>Pengaturan, WhatsApp &amp; Widget<small>Tema warna, satu otak banyak pintu</small></span></button>
+        </nav>
+        <div class="trybox">
+          <b>Keputusan desain (PRD)</b>
+          <ol>
+            <li><b>Stack:</b> Flutter + modul native tipis untuk widget</li>
+            <li><b>Failover:</b> default tanya dulu; otomatis = opt-in per slot</li>
+            <li><b>Batas 10:</b> hanya slot aktif — slot terarsip tidak dihitung</li>
+            <li><b>Nama:</b> "MuseDeck" dipertahankan; pemeriksaan merek sebelum rilis</li>
+            <li><b>Konektor:</b> katalog terbuka, tidak dibatasi jumlah</li>
+          </ol>
+        </div>
+      </aside>
+
+      <!-- ===== PHONE ===== -->
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen" id="phoneScreen" data-mascot="idle" data-screen="beranda">
+            <div class="notch"></div>
+            <div class="statusbar">
+              <span>09.41</span>
+              <span class="sicons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+                <svg width="22" height="11" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="3" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="13" height="7" rx="1.6" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg>
+              </span>
+            </div>
+            <div class="apphead">
+              <div class="mark">M</div>
+              <div class="t">
+                <b id="headTitle">MuseDeck</b>
+                <span id="headSub">7 dari 10 slot agen aktif</span>
+              </div>
+              <div class="user-av" title="Gas">G</div>
+            </div>
+
+            <div class="screens" id="screens">
+
+              <!-- ======= SCREEN: BERANDA ======= -->
+              <section class="screen on" id="scr-beranda">
+                <h2 class="greet">Halo, Gas</h2>
+                <p class="sub">Semua agen sehat. Satu agen mendekati limit — bila kena limit, kamu akan ditanya dulu sebelum failover memindahkannya.</p>
+
+                <button class="banner" id="apprBanner">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C77F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                  <span><b><span id="apprCountTxt">3</span> aksi menunggu persetujuanmu</b><span class="bdesc">Kirim email, push GitHub, dan 1 lainnya dari 3 agen berbeda.</span></span>
+                  <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+
+                <div class="card">
+                  <div class="row-between">
+                    <h4>Router &amp; failover kuota</h4>
+                    <span class="pill" id="routerPill">Aktif</span>
+                  </div>
+                  <p class="hint" style="margin:0 0 10px;">
+                    Jika agen aktif kena limit, percakapan dilanjutkan agen cadangan dengan konteks yang sama.
+                    <b style="color:var(--app-ink);">Default: tanya dulu</b> sebelum pindah — otomatis hanya bila kamu opt-in per slot.
+                  </p>
+                  <div class="modebar" style="margin-bottom:4px;">
+                    <button id="foAsk" class="active">Tanya dulu (default)</button>
+                    <button id="foAuto">Otomatis</button>
+                  </div>
+                  <div class="row-between" style="margin:8px 0 12px;">
+                    <span style="font-size:12.5px; font-weight:700;">Opt-in otomatis · Agen Riset</span>
+                    <button class="pill grey" id="optInToggle" style="border:none;">Nonaktif</button>
+                  </div>
+                  <div class="btnrow">
+                    <button class="btn ghost" id="btnSimLimit">Simulasikan limit Agen Riset</button>
+                    <button class="btn" id="btnResetQuota">Pulihkan kuota</button>
+                  </div>
+                </div>
+
+                <div class="row-between" style="margin-bottom:10px;">
+                  <h4 style="margin:0; font-size:14px; font-weight:800;">Slot agen</h4>
+                  <span class="pill" id="slotCountPill">7 / 10 terisi</span>
+                </div>
+                <div class="slotgrid" id="slotGrid"></div>
+
+                <div class="card" id="archiveCard">
+                  <div class="row-between">
+                    <h4>Arsip slot</h4>
+                    <span class="pill grey">Tidak dihitung dari batas 10</span>
+                  </div>
+                  <div id="archiveList"></div>
+                </div>
+
+                <div class="quickrow">
+                  <button class="quick" data-goto="chat" data-mode="dewan">
+                    <span class="ic" style="background:var(--accent-soft); color:var(--accent);">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M14.8 15.2c2.9-.3 5 1 5.7 3.8"/></svg>
+                    </span>
+                    Mode Dewan
+                  </button>
+                  <button class="quick" data-goto="lainnya" data-sub="wa">
+                    <span class="ic" style="background:#DDF3E4; color:#128C4B;">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.2.3-.1.5.2.2.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+                    </span>
+                    WhatsApp
+                  </button>
+                  <button class="quick" data-goto="lainnya" data-sub="widget">
+                    <span class="ic" style="background:var(--amber-soft); color:var(--amber);">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+                    </span>
+                    Widget
+                  </button>
+                </div>
+
+                <div class="card">
+                  <h4>Aktivitas terakhir</h4>
+                  <p class="hint" style="margin:0; line-height:1.9;">
+                    <b style="color:var(--app-ink);">Agen Kode</b> membaca repo <i>gadget-sehat</i> via Broker · 08.12<br />
+                    <b style="color:var(--app-ink);">Agen Riset</b> merangkum 3 email Gmail · 07.48<br />
+                    <b style="color:var(--app-ink);">Failover</b> Riset → Cadangan saat limit kemarin · 21.03
+                  </p>
+                </div>
+              </section>
+
+              <!-- ======= SCREEN: KONEKTOR ======= -->
+              <section class="screen" id="scr-konektor">
+                <h2 class="greet" style="font-size:19px;">Connector Broker</h2>
+                <p class="sub">Konektor dipasang <b>satu kali</b> di level Hub. Setiap agen memakai konektor yang sama lewat Broker — sesuai izin yang kamu beri, tanpa token berpindah tangan. Tiap konektor ditandai <b>ikon resmi layanannya</b> agar langsung dikenali. Katalognya <b>terbuka dan tidak dibatasi jumlah</b>: konektor baru tinggal dipasang sekali, lalu diberi izin per agen.</p>
+
+                <div class="vault">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FD1B9" stroke-width="2" stroke-linecap="round" style="flex:none; margin-top:2px;"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="#7FD1B9"/></svg>
+                  <div>
+                    <b>Vault terenkripsi</b>
+                    <span>Token OAuth semua konektor tersimpan terenkripsi (AES-256). Token tidak pernah turun ke slot agen — Broker yang mengeksekusi setiap panggilan dan mencatatnya di audit log.</span>
+                  </div>
+                </div>
+
+                <div id="connList"></div>
+
+                <button class="slot empty" id="btnAddConn" style="width:100%; min-height:4.2rem; margin-bottom:12px;">
+                  <span class="plus">+</span><b>Tambah konektor</b><span>Katalog terbuka — pasang sekali di Hub, langsung bisa diberi izin untuk semua agen</span>
+                </button>
+
+                <div class="card">
+                  <h4>Audit log terakhir</h4>
+                  <p class="hint" style="margin:0; line-height:1.9;" id="auditLog">
+                    <b style="color:var(--app-ink);">09.12</b> · Agen Kode → GitHub <i>search_repositories</i> · diizinkan<br />
+                    <b style="color:var(--app-ink);">08.47</b> · Agen Riset → Gmail <i>search</i> · diizinkan<br />
+                    <b style="color:var(--app-ink);">08.03</b> · Agen Video → ElevenLabs <i>tts</i> · menunggu persetujuan
+                  </p>
+                </div>
+              </section>
+
+              <!-- ======= SCREEN: PERSETUJUAN ======= -->
+              <section class="screen" id="scr-persetujuan">
+                <h2 class="greet" style="font-size:19px;">Pusat Persetujuan</h2>
+                <p class="sub">Semua aksi tulis &amp; kirim dari 10 agen antre di satu tempat. Tidak ada agen yang mengirim apa pun tanpa izinmu.</p>
+                <div id="apprList"></div>
+              </section>
+
+              <!-- ======= SCREEN: LAINNYA ======= -->
+              <section class="screen" id="scr-lainnya">
+                <div class="subview on" id="sub-menu">
+                  <h2 class="greet" style="font-size:19px;">Saluran &amp; Lainnya</h2>
+                  <p class="sub">Satu Hub, banyak pintu masuk. WhatsApp dan widget terhubung ke slot agen yang sama — bukan salinan terpisah.</p>
+                  <button class="menurow" data-sub="pengaturan">
+                    <span class="ic" style="background:var(--accent-soft); color:var(--accent);">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09c0 .68.4 1.3 1 1.55.61.26 1.32.1 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01c.26.6.87 1 1.55 1H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1Z"/></svg>
+                    </span>
+                    <span style="flex:1;"><b>Pengaturan</b><span>Tema warna, tampilan &amp; preferensi aplikasi — tema aktif: <span id="menuThemeName">Zamrud</span></span></span>
+                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                  <button class="menurow" data-sub="wa">
+                    <span class="ic" style="background:#DDF3E4; color:#128C4B;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.2.3-.1.5.2.2.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+                    </span>
+                    <span style="flex:1;"><b>Gateway WhatsApp</b><span>Terhubung · 1 nomor untuk semua agen, pindah slot dengan /agen</span></span>
+                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                  <button class="menurow" data-sub="widget">
+                    <span class="ic" style="background:var(--amber-soft); color:var(--amber);">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+                    </span>
+                    <span style="flex:1;"><b>Widget layar utama</b><span>Pemilih agen, tanya cepat, dan status kuota 10 slot</span></span>
+                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                  <button class="menurow" id="menuExport">
+                    <span class="ic" style="background:var(--accent-soft); color:var(--accent);">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                    </span>
+                    <span style="flex:1;"><b>Ekspor &amp; cadangan Hub</b><span>Seluruh konfigurasi 10 slot dalam satu berkas terenkripsi</span></span>
+                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                  <button class="menurow" id="menuTemplate">
+                    <span class="ic" style="background:var(--red-soft); color:var(--red);">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>
+                    </span>
+                    <span style="flex:1;"><b>Template spesialisasi slot</b><span>Dosen/Peneliti, Programmer, Produser Video, Asisten Keluarga</span></span>
+                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+
+                <!-- Pengaturan subview -->
+                <div class="subview" id="sub-pengaturan">
+                  <button class="backbtn" data-back>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg> Kembali
+                  </button>
+                  <h2 class="greet" style="font-size:19px;">Pengaturan</h2>
+                  <p class="sub">Atur tampilan MuseDeck sesuai seleramu. Pilihan tema langsung diterapkan ke semua layar — Beranda, Chat, Konektor, Persetujuan, sampai widget.</p>
+
+                  <div class="card">
+                    <div class="row-between">
+                      <h4>Tentang MuseDeck</h4>
+                      <span class="pill">v0.1.0 · Tahap 1</span>
+                    </div>
+                    <p class="hint" style="margin:0;">Tahap 1: antarmuka + simulasi lokal; koneksi server Muse/Broker menyusul Tahap 2. Semua data contoh berjalan dan tersimpan lokal di perangkat ini (localStorage) — belum ada koneksi ke server Muse, Connector Broker, atau WhatsApp sungguhan. Lapisan koneksi ke Server Hub (Tahap 2) bisa diatur pada kartu Server Hub di bawah — selama URL-nya kosong, aplikasi tetap berjalan 100% simulasi lokal seperti sekarang.</p>
+                  </div>
+
+                  <div class="card">
+                    <div class="row-between">
+                      <h4>Server Hub (Tahap 2)</h4>
+                      <span class="pill" id="hubStatusPill">Belum diatur</span>
+                    </div>
+                    <p class="hint" style="margin:0 0 10px;">Alamat server Hub + Connector Broker milikmu (hasil deploy musedeck-server, mis. https://musedeck-hub.onrender.com). Kosongkan untuk tetap memakai simulasi lokal.</p>
+                    <input id="hubUrlInput" type="url" inputmode="url" autocomplete="off" placeholder="https://server-hub-kamu.example" style="width:100%; box-sizing:border-box; padding:11px 13px; border-radius:12px; border:1px solid var(--app-line); background:var(--app-surface-2); color:var(--app-ink); font-size:13.5px; font-weight:600;">
+                    <div class="btnrow" style="margin-top:10px;">
+                      <button class="btn" type="button" id="hubSaveBtn">Simpan URL</button>
+                      <button class="btn ghost" type="button" id="hubTestBtn">Uji Koneksi</button>
+                    </div>
+                    <p class="hint" id="hubStatusText" style="margin:10px 0 0;">Status: belum diuji.</p>
+                  </div>
+
+                  <div class="card">
+                    <div class="row-between">
+                      <h4>Tema warna</h4>
+                      <span class="pill" id="activeThemePill">Zamrud</span>
+                    </div>
+                    <p class="hint" style="margin:0;">10 tema tersedia — 5 mode terang &amp; 5 mode malam. Ketuk salah satu tema untuk langsung melihat hasilnya di seluruh aplikasi.</p>
+                    <div class="theme-grid" id="themeGrid"></div>
+
+                    <div class="theme-preview" aria-label="Pratinjau tema">
+                      <div class="pv-head">
+                        <span class="pv-dot">M</span>
+                        <span style="flex:1; min-width:0;"><b style="font-size:13px; display:block;">Pratinjau langsung</b><span style="font-size:11.5px; color:var(--app-ink-dim); font-weight:600;">Begini tampilan tema <span id="previewThemeName">Zamrud</span></span></span>
+                        <span class="pill">Aktif</span>
+                      </div>
+                      <div class="pv-bubble">Halo Gas, tema ini sudah diterapkan ke semua agen.</div>
+                      <div class="pv-chiprow">
+                        <span class="pill">Tombol utama</span>
+                        <span class="pill amber">Peringatan</span>
+                        <span class="pill grey">Netral</span>
+                      </div>
+                      <div class="btnrow" style="margin-top:10px;">
+                        <button class="btn" type="button" id="previewBtn">Tombol contoh</button>
+                        <button class="btn ghost" type="button">Batal</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <h4>Cakupan tema</h4>
+                    <div class="setrow">
+                      <span class="t"><b>Berlaku untuk semua agen</b><span>Satu tema untuk 10 slot — warna identitas tiap agen di grid tetap berbeda agar mudah dikenali.</span></span>
+                      <span class="pill">Semua slot</span>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Termasuk widget &amp; WhatsApp</b><span>Aksen widget layar utama dan header Hub di WhatsApp mengikuti tema yang dipilih.</span></span>
+                      <span class="pill">Sinkron</span>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>5 pilihan mode malam penuh</b><span>Malam Arang (emas), Samudra Malam (biru), Zamrud Malam (hijau mint), Anggrek Malam (ungu), dan Senja Malam (jingga kopi) — semua mengubah latar jadi gelap secara penuh, tanpa menunggu mode sistem.</span></span>
+                      <span class="pill">5 tema gelap</span>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="row-between">
+                      <h4>Suara &amp; Mode Ngobrol</h4>
+                      <span class="pill" id="voiceSetPill">Suara RD · Bahasa Indonesia</span>
+                    </div>
+                    <p class="hint" style="margin:0 0 6px;">Setiap kolom pesan di MuseDeck punya tombol mikrofon dengan tiga aturan sederhana — tidak ada tombol pengaktif terpisah. <b style="color:var(--app-ink);">Ketuk sekali</b> untuk merekam pesan suara, <b style="color:var(--app-ink);">tekan lama lalu geser ke atas</b> untuk Mode Ngobrol dua arah, dan <b style="color:var(--app-ink);">ketuk sekali lagi saat aktif</b> untuk mematikannya.</p>
+                    <div class="setrow">
+                      <span class="t"><b>Ketuk = rekam · Tekan lama + geser ke atas = Ngobrol dua arah</b><span>Berlaku sama di Chat, gateway WhatsApp, dan widget Tanya Cepat. Saat Mode Ngobrol aktif, ketuk tombol mikrofon sekali lagi untuk mematikannya — perekaman pesan suara juga berhenti dengan satu ketukan.</span></span>
+                      <span class="pill">Gestur mikrofon</span>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Mesin suara: RD Bahasa Indonesia</b><span>Balasan suara memakai suara RD bawaan perangkat berbahasa Indonesia — <b style="color:var(--app-ink);">bukan ElevenLabs</b>, jadi tidak memakan kuota kredit sama sekali.</span></span>
+                      <span class="pill">Tanpa kuota</span>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Paham istilah Inggris &amp; Arab</b><span>Pengenalan suara berbahasa Indonesia yang tetap menangkap istilah yang kamu selipkan di tengah kalimat — misalnya "pull request" atau "deadline" (Inggris), dan "zakat", "wakaf", "muamalah" (Arab).</span></span>
+                      <span class="pill grey">3 bahasa</span>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Balasan suara otomatis (dua arah)</b><span>Saat Mode Ngobrol aktif, jawaban agen dibacakan dengan suara RD — percakapan mengalir seperti telepon, transkripnya tetap tersimpan.</span></span>
+                      <button class="pill" id="autoSpeakToggle" type="button" style="border:none;">Aktif</button>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Putar ulang jawaban</b><span>Setiap balasan agen punya tombol speaker — ketuk untuk mendengarkan lagi kapan pun, walau Mode Ngobrol mati.</span></span>
+                      <span class="pill grey">Per pesan</span>
+                    </div>
+                    <div class="btnrow" style="margin-top:10px;">
+                      <button class="btn" type="button" id="goVoiceBtn">Ke Chat — coba gestur mikrofonnya</button>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="row-between">
+                      <h4>Maskot Robot — 6 Pilihan Desain</h4>
+                      <span class="pill">Dinamis · Bisa diketuk</span>
+                    </div>
+                    <p class="hint" style="margin:0;">Maskot MuseDeck sekarang berwujud <b style="color:var(--app-ink);">robot</b> — pilih satu dari <b style="color:var(--app-ink);">6 desain bernomor</b> di bawah ini, ketuk untuk menjadikannya maskot aktif di seluruh aplikasi. Robot aktif tetap mengikuti konsep maskot Muse AI: <b style="color:var(--app-ink);">bergerak dinamis, berganti ekspresi &amp; pose mengikuti keadaan</b> (diam, berpikir, mendengarkan, berbicara, bekerja, selesai, sampai kena limit), <b style="color:var(--app-ink);">bisa diketuk</b> untuk reaksi, selalu ada <b style="color:var(--app-ink);">keterangan dia sedang apa</b>, dan <b style="color:var(--app-ink);">warna aksennya mengikuti slot agen yang sedang aktif</b>.</p><div class="robot-grid" id="robotGrid"></div>
+                    <div class="expr-grid" id="exprGrid">
+                      <button type="button" data-expr="idle"><span class="ex-face">( •‿• )</span>Santai</button>
+                      <button type="button" data-expr="happy"><span class="ex-face">( ^▽^ )</span>Senang</button>
+                      <button type="button" data-expr="thinking"><span class="ex-face">( •_• )…</span>Berpikir</button>
+                      <button type="button" data-expr="listening"><span class="ex-face">( •o• )</span>Mendengar</button>
+                      <button type="button" data-expr="speaking"><span class="ex-face">( •◡• )♪</span>Berbicara</button>
+                      <button type="button" data-expr="working"><span class="ex-face">( •̀_•́ )</span>Bekerja</button>
+                      <button type="button" data-expr="alert"><span class="ex-face">( •﹏• )</span>Khawatir</button>
+                      <button type="button" data-expr="sleep"><span class="ex-face">( -_-) zZ</span>Tidur</button>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Tampilkan robot di semua layar</b><span>Robot melayang di semua layar dan bisa diseret ke posisi mana pun — keterangan aktivitasnya tampil di bawah robot.</span></span>
+                      <button class="pill" id="mascotToggle" type="button" style="border:none;">Tampil</button>
+                    </div>
+                    <div class="setrow">
+                      <span class="t"><b>Ketuk robot = reaksi acak</b><span>Melompat senang, melambai, sampai tersipu — lalu ia kembali ke aktivitas yang sedang berjalan.</span></span>
+                      <span class="pill grey">Interaktif</span>
+                    </div>
+                  </div>
+
+                  <p class="hint" style="font-size:12px; color:var(--app-ink-dim); line-height:1.6; margin:0 2px 4px;">Di aplikasi asli, pilihan tema ini tersimpan di profil Hub dan ikut saat Hub diekspor — jadi pindah perangkat, temamu tetap sama.</p>
+                </div>
+
+                <!-- WhatsApp subview -->
+                <div class="subview" id="sub-wa">
+                  <button class="backbtn" data-back>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg> Kembali
+                  </button>
+                  <h2 class="greet" style="font-size:19px;">Gateway WhatsApp</h2>
+                  <p class="sub">Satu nomor WhatsApp terhubung ke Hub. Pemetaan nomor + chat → slot disimpan, jadi percakapan tidak lompat antar agen. Coba kirim pesan:</p>
+                  <div class="wa-phone">
+                    <div class="wa-head">
+                      <div class="avatar" style="background:#0B6E5D;">M</div>
+                      <div><b>MuseDeck Hub</b><span>online · menjawab sebagai <span id="waAgentName">Agen Riset</span></span></div>
+                    </div>
+                    <div class="wa-log" id="waLog">
+                      <div class="wa-msg ai">Halo Gas! Kamu sedang bicara dengan <b>Agen Riset</b>. Ketik <span class="cmd">/agen 2</span> untuk pindah ke Agen Kode.<time>09.02</time></div>
+                      <div class="wa-msg me">Tolong cek email terbaru soal revisi artikel<time>09.03</time></div>
+                      <div class="wa-msg ai">Sudah kucek lewat Broker (Gmail · baca). Ada 2 email baru dari editor jurnal — ringkasannya kukirim ke aplikasi MuseDeck juga, jadi riwayatnya menyatu.<time>09.03</time></div>
+                    </div>
+                    <form class="wa-compose" id="waForm">
+                      <span class="slide-hint" id="waSlideHint">↑ Tahan &amp; geser — Mode Ngobrol dua arah</span>
+                      <button class="mic-btn" type="button" id="waMicBtn" aria-label="Mikrofon WhatsApp: ketuk sekali untuk merekam pesan suara, tekan lama lalu geser ke atas untuk mode ngobrol dua arah, ketuk sekali lagi saat aktif untuk mematikan" title="Ketuk = rekam pesan suara · Tekan lama + geser ke atas = Ngobrol dua arah · Ketuk lagi saat aktif = matikan">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+                      </button>
+                      <input id="waInput" type="text" placeholder="Pesan WhatsApp…" autocomplete="off" />
+                      <button type="submit" aria-label="Kirim WhatsApp">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87l.01 6.53Z"/></svg>
+                      </button>
+                    </form>
+                  </div>
+                  <div class="card">
+                    <h4>Aturan pemetaan</h4>
+                    <p class="hint" style="margin:0; line-height:1.8;">
+                      • Chat pribadi Gas → slot terakhir dipakai<br />
+                      • Grup "Keluarga" → Agen Keluarga (tetap)<br />
+                      • Perintah <b>/agen &lt;nomor&gt;</b> memindahkan slot chat ini saja
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Widget subview -->
+                <div class="subview" id="sub-widget">
+                  <button class="backbtn" data-back>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg> Kembali
+                  </button>
+                  <h2 class="greet" style="font-size:19px;">Widget layar utama</h2>
+                  <p class="sub">Beginilah tampilannya di home screen Android (Glance / Compose). Ketiga widget di bawah bisa dicoba langsung:</p>
+                  <div class="homescreen">
+                    <div class="widget">
+                      <div class="wlbl"><span>Pemilih agen</span><span>MuseDeck</span></div>
+                      <div class="wavrow" id="wAgentRow"></div>
+                      <div class="wcap">Ketuk avatar untuk mengganti agen aktif — berlaku juga di aplikasi &amp; WhatsApp.</div>
+                    </div>
+                    <div class="widget">
+                      <div class="wlbl"><span>Tanya cepat</span><span id="wAskAgent">Agen Riset</span></div>
+                      <form class="wask" id="wAskForm">
+                        <span class="slide-hint" id="widgetSlideHint">↑ Tahan &amp; geser — Mode Ngobrol dua arah</span>
+                        <button class="mic-btn" type="button" id="widgetMicBtn" aria-label="Mikrofon widget: ketuk sekali untuk merekam pesan suara, tekan lama lalu geser ke atas untuk mode ngobrol dua arah, ketuk sekali lagi saat aktif untuk mematikan" title="Ketuk = rekam pesan suara · Tekan lama + geser ke atas = Ngobrol dua arah · Ketuk lagi saat aktif = matikan">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+                        </button>
+                        <input id="wAskInput" type="text" placeholder="Tanya…" autocomplete="off" />
+                        <button type="submit">Tanya</button>
+                      </form>
+                      <div class="wans" id="wAns"></div>
+                    </div>
+                    <div class="widget">
+                      <div class="wlbl"><span>Kuota 10 slot</span><span id="wQuotaCap">7 sehat · 1 limit</span></div>
+                      <div class="wdots" id="wDots"></div>
+                      <div class="wcap">Titik hijau = kuota sehat, kuning = menipis, merah = limit (failover aktif).</div>
+                    </div>
+                  </div>
+                  <div class="card">
+                    <h4>Ukuran widget</h4>
+                    <p class="hint" style="margin:0;">Pemilih agen 4×1 · Tanya cepat 4×2 · Kuota 2×1. Semua widget membaca status yang sama dari Hub — tidak ada data ganda.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ======= CHAT (full-height wrap) ======= -->
+            <div class="chatwrap" id="chatWrap">
+              <div class="screens" style="flex:1;">
+                <section class="screen on" style="display:flex;">
+                  <div class="agentrail" id="agentRail"></div>
+                  <div class="modebar">
+                    <button id="modeSingle" class="active">Satu agen</button>
+                    <button id="modeCouncil">Mode Dewan · 3 agen</button>
+                  </div>
+                  <div class="voice-panel" id="voicePanel" aria-live="polite">
+                    <div class="voice-orb" id="voiceOrb">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+                    </div>
+                    <p class="voice-status" id="voiceStatus">Mode Ngobrol Suara aktif</p>
+                    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <p class="voice-live" id="voiceLive">Ketuk “Mulai Bicara”, ucapkan pesanmu — agen akan menjawab langsung dengan suara, seperti ngobrol biasa.</p>
+                    <div class="voice-actions">
+                      <button class="btn" type="button" id="voiceTalkBtn">🎙️ Mulai Bicara</button>
+                      <button class="btn ghost" type="button" id="voiceStopBtn">Berhenti</button>
+                    </div>
+                  </div>
+                  <div class="chat-scroll" id="chatScroll">
+                    <div class="chatlog" id="chatLog"></div>
+                  </div>
+                </section>
+              </div>
+              <form class="composer" id="composer">
+                <span class="slide-hint" id="chatSlideHint">↑ Tahan &amp; geser — Mode Ngobrol dua arah</span>
+                <button class="mic-btn" type="button" id="chatMicBtn" aria-label="Mikrofon: ketuk sekali untuk merekam pesan suara, tekan lama lalu geser ke atas untuk mode ngobrol dua arah, ketuk sekali lagi saat aktif untuk mematikan" title="Ketuk = rekam pesan suara · Tekan lama + geser ke atas = Ngobrol dua arah · Ketuk lagi saat aktif = matikan">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+                </button>
+                <input id="chatInput" type="text" placeholder="Tulis pesan…" autocomplete="off" />
+                <button class="send" type="submit" aria-label="Kirim pesan">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87l.01 6.53Z"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- ======= TAB BAR ======= -->
+            <nav class="tabbar" id="tabbar">
+              <button data-goto="beranda" class="active">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                Beranda
+              </button>
+              <button data-goto="chat">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>
+                Chat
+              </button>
+              <button data-goto="konektor">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H7a4 4 0 0 0 0 8h2m6-8h2a4 4 0 0 1 0 8h-2M8 11h8"/></svg>
+                Konektor
+              </button>
+              <button data-goto="persetujuan">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                Setuju
+                <span class="bdg" id="apprBadge">3</span>
+              </button>
+              <button data-goto="lainnya">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg>
+                Lainnya
+              </button>
+            </nav>
+
+            <!-- Maskot melayang: bisa diseret, keterangan aktivitas di bawah robot -->
+            <div class="mascot-float" id="mascotFloat" aria-live="polite">
+              <button class="mascot-btn" type="button" data-mascot-tap aria-label="Maskot robot MuseDeck — ketuk untuk melihat reaksinya, seret untuk memindahkan posisinya"><span class="mascot-holder" id="floatMascot"></span></button>
+              <div class="mascot-activity" id="mascotActivity">
+                <span class="ma-status mascot-status-txt">Santai · Siap membantu</span>
+                <span class="ma-desc mascot-desc-txt">Aku standby menemanimu — 7 agen aktif dan terpantau sehat.</span>
+              </div>
+            </div>
+
+            <div class="toast" id="toast"></div>
+          </div>
+        </div>
+        <p class="foot-note" style="text-align:center;">MuseDeck Tahap 1 — semua data contoh &amp; simulasi berjalan lokal di perangkat ini.</p>
+      </div>
+
+      <!-- ===== RIGHT PANEL ===== -->
+      <aside class="side">
+        <h3>Yang ditunjukkan aplikasi ini</h3>
+        <div class="feat">
+          <div class="f">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H7a4 4 0 0 0 0 8h2m6-8h2a4 4 0 0 1 0 8h-2M8 11h8"/></svg>
+            <div><b>Connector Broker — katalog terbuka</b><span>9 konektor terpasang dan siap ditambah tanpa batas: Gmail, Drive, GitHub, Calendar, Docs, ElevenLabs, Spotify, Facebook, Instagram. Pasang sekali, atur izin per agen.</span></div>
+          </div>
+          <div class="f">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
+            <div><b>Failover kuota — tanya dulu</b><span>Default sesuai PRD: kamu ditanya sebelum percakapan dipindah ke agen cadangan; otomatis hanya bila opt-in per slot. Coba tombol simulasinya di Beranda.</span></div>
+          </div>
+          <div class="f">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2FA98F" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M14.8 15.2c2.9-.3 5 1 5.7 3.8"/></svg>
+            <div><b>Mode Dewan</b><span>Satu pertanyaan dijawab 3 agen sekaligus, lalu dirangkum jadi konsensus + perbedaan pendapat.</span></div>
+          </div>
+          <div class="f">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            <div><b>Pusat persetujuan terpadu</b><span>Semua aksi kirim/tulis dari 10 agen antre di satu inbox — setujui atau tolak dari sana.</span></div>
+          </div>
+          <div class="f">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2FA98F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+            <div><b>Ngobrol suara dua arah — tekan lama + geser mikrofon ke atas</b><span>Setiap kolom pesan — Chat, WhatsApp, widget — punya tombol mikrofon: ketuk sekali untuk merekam pesan suara, tekan lama lalu geser ke atas untuk Mode Ngobrol dua arah, ketuk sekali lagi saat aktif untuk mematikan. Suara balasan memakai RD Bahasa Indonesia bawaan perangkat (bukan ElevenLabs, jadi tanpa kuota), dan pengenalan suaranya tetap menangkap istilah Inggris &amp; Arab yang diselipkan.</span></div>
+          </div>
+        </div>
+        <div class="trybox">
+          <b>Coba urutan demo ini</b>
+          <ol>
+            <li>Di <b>Beranda</b>, ketuk <b>Simulasikan limit Agen Riset</b></li>
+            <li>Buka <b>Chat</b> dan kirim pesan — saksikan failover</li>
+            <li>Aktifkan <b>Mode Dewan</b>, kirim satu pertanyaan</li>
+            <li>Di <b>Konektor</b>, ubah izin GitHub untuk Agen Video</li>
+            <li>Setujui aksi di tab <b>Setuju</b></li>
+            <li>Di <b>Chat</b>, <b>ketuk mikrofon sekali</b> untuk merekam pesan suara; <b>tekan lama lalu geser ke atas</b> untuk Mode Ngobrol dua arah — agen menjawab pakai suara RD, dan <b>ketuk mikrofon sekali lagi</b> untuk mematikannya</li>
+            <li>Aturan mikrofon yang sama berlaku di kolom WhatsApp / widget: ketuk = rekam, tekan lama + geser ke atas = ngobrol dua arah, ketuk lagi = mati</li>
+            <li>Seret <b>robot maskot</b> melayang untuk memindahkannya, ketuk untuk reaksinya, dan ganti desainnya (Robot 01–06) di Pengaturan → Maskot Robot</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      /* ================= DATA ================= */
+      var AGENTS = [
+        { id:1, name:"Agen Riset",   short:"Riset",    role:"Penelitian & artikel jurnal", color:"#0B6E5D", quota:34, reset:"pulih 12.10 WIB",
+          greet:"Siap, Gas. Aku pegang konteks penelitianmu — manuskrip zakat & Islamic social finance, plus telaah bank soal. Mau lanjut yang mana?",
+          brain:"riset" },
+        { id:2, name:"Agen Kode",    short:"Kode",     role:"Coding & GitHub",             color:"#2B5EA7", quota:82, reset:"pulih 09.00 WIB",
+          greet:"Halo! Aku terhubung ke GitHub lewat Broker (baca-tulis). Repo terakhir yang kubuka: gadget-sehat. Ada yang mau diubah?",
+          brain:"kode" },
+        { id:3, name:"Agen Video",   short:"Video",    role:"Produksi video HES",          color:"#C0532B", quota:61, reset:"pulih 10.30 WIB",
+          greet:"Siap produksi. Terakhir kita di seri Hukum Ekonomi Syariah — audio isi VO saja, tanpa musik latar, sesuai standar terakhirmu.",
+          brain:"video" },
+        { id:4, name:"Agen Keluarga",short:"Keluarga", role:"Asisten keluarga & rumah",    color:"#4C7A3F", quota:95, reset:"pulih 08.00 WIB",
+          greet:"Halo! Aku mengurus jadwal keluarga, pengingat, dan hal-hal rumah tangga. Ada yang bisa kubantu hari ini?",
+          brain:"keluarga" },
+        { id:5, name:"Agen Dosen",   short:"Dosen",    role:"Materi kuliah & bank soal",   color:"#7A4E8C", quota:47, reset:"pulih 11.45 WIB",
+          greet:"Siap. Bank soal Mizan Produk LKS dan Mawaris sudah sinkron dengan aplikasi. Mau menyusun materi atau soal baru?",
+          brain:"dosen" },
+        { id:6, name:"Agen Tulis",   short:"Tulis",    role:"Menulis & menyunting",        color:"#8C6D1F", quota:73, reset:"pulih 09.20 WIB",
+          greet:"Aku bisa membantu draf, parafrase, dan menyunting naskah — gaya bahasa kita samakan dengan tulisanmu sebelumnya.",
+          brain:"tulis" },
+        { id:7, name:"Cadangan",     short:"Cadangan", role:"Slot failover otomatis",      color:"#5C6B64", quota:100, reset:"selalu siap",
+          greet:"Aku slot cadangan. Aku aktif otomatis saat agen lain kena limit, membawa konteks percakapan mereka.",
+          brain:"cadangan" }
+      ];
+      /* Ikon resmi tiap layanan (logo asli dengan warna merek masing-masing, digambar sebagai SVG) */
+      var CONN_ICONS = {
+        gmail: '<svg viewBox="0 0 24 24" fill="none" aria-label="Gmail"><path d="M3.2 5.4v13.2" stroke="#EA4335" stroke-width="3.3" stroke-linecap="round"/><path d="M4.1 6.1 12 12.4" stroke="#FBBC04" stroke-width="3.3" stroke-linecap="round"/><path d="M19.9 6.1 12 12.4" stroke="#34A853" stroke-width="3.3" stroke-linecap="round"/><path d="M20.8 5.4v13.2" stroke="#4285F4" stroke-width="3.3" stroke-linecap="round"/></svg>',
+        drive: '<svg viewBox="0 0 24 24" fill="none" aria-label="Google Drive"><path d="M12 4.6 5.2 18.8" stroke="#34A853" stroke-width="3.1" stroke-linecap="round"/><path d="M12 4.6l6.8 14.2" stroke="#FBBC04" stroke-width="3.1" stroke-linecap="round"/><path d="M5.9 18.9h12.2" stroke="#4285F4" stroke-width="3.1" stroke-linecap="round"/></svg>',
+        docs: '<svg viewBox="0 0 24 24" aria-label="Google Docs"><path fill="#4285F4" d="M13.6 2H6.4A1.9 1.9 0 0 0 4.5 3.9v16.2A1.9 1.9 0 0 0 6.4 22h11.2a1.9 1.9 0 0 0 1.9-1.9V7.1Z"/><path fill="#A8C7FA" d="M13.5 2v3.6c0 .8.7 1.5 1.5 1.5h4.5Z"/><rect x="7.8" y="11" width="8.4" height="1.7" rx=".85" fill="#fff"/><rect x="7.8" y="14.2" width="8.4" height="1.7" rx=".85" fill="#fff"/><rect x="7.8" y="17.4" width="5.6" height="1.7" rx=".85" fill="#fff"/></svg>',
+        github: '<svg viewBox="0 0 16 16" aria-label="GitHub"><path fill="#181717" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
+        calendar: '<svg viewBox="0 0 24 24" aria-label="Google Calendar"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3" fill="#FFFFFF"/><path fill="#4285F4" d="M6.2 3.2H3.2v17.6h3c-1.1-5.9-1.1-11.7 0-17.6Z" opacity=".14"/><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3" fill="none" stroke="#DADCE0" stroke-width="1.1"/><path fill="#EA4335" d="M14.5 3.2h3.3a3 3 0 0 1 3 3v1.6h-6.3Z"/><path fill="#FBBC04" d="M20.8 7.8v6.4h-3.2V7.8Z"/><path fill="#34A853" d="M14.5 20.8h-5v-3h8.1a3.2 3.2 0 0 1-3.1 3Z"/><path fill="#4285F4" d="M3.2 14.2V6.2a3 3 0 0 1 3-3h1.6v11Z"/><text x="12.4" y="16.9" font-family="Arial, sans-serif" font-size="8.6" font-weight="700" fill="#4285F4" text-anchor="middle">31</text></svg>',
+        elevenlabs: '<svg viewBox="0 0 24 24" aria-label="ElevenLabs"><rect x="6.1" y="3.8" width="4.1" height="16.4" fill="#000000"/><rect x="13.8" y="3.8" width="4.1" height="16.4" fill="#000000"/></svg>',
+        spotify: '<svg viewBox="0 0 24 24" aria-label="Spotify"><circle cx="12" cy="12" r="10" fill="#1DB954"/><path d="M7.1 9.9c3.2-1 6.7-.7 9.6 1" stroke="#000000" stroke-width="1.75" stroke-linecap="round" fill="none"/><path d="M7.6 13c2.7-.8 5.5-.5 8 .8" stroke="#000000" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M8.1 15.9c2.2-.6 4.5-.4 6.5.7" stroke="#000000" stroke-width="1.45" stroke-linecap="round" fill="none"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24" aria-label="Facebook"><path fill="#1877F2" d="M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.38H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.24 2.68.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.38C19.61 23.02 24 18.06 24 12.07Z"/></svg>',
+        instagram: '<svg viewBox="0 0 24 24" aria-label="Instagram"><defs><linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".62" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="url(#igGrad)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.8" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.25" fill="#FFFFFF"/></svg>'
+      };
+      var CONNECTORS = [
+        { name:"Gmail",           icon:"gmail",      scope:"Baca & draf email",        perms:{1:2, 2:0, 3:0, 4:1, 5:1, 6:2, 7:1} },
+        { name:"Google Drive",    icon:"drive",      scope:"Berkas & dokumen",         perms:{1:2, 2:1, 3:1, 4:0, 5:2, 6:2, 7:1} },
+        { name:"Google Docs",     icon:"docs",       scope:"Dokumen & catatan",        perms:{1:2, 2:0, 3:0, 4:0, 5:2, 6:2, 7:1} },
+        { name:"GitHub",          icon:"github",     scope:"Repo, issue & rilis",      perms:{1:1, 2:2, 3:0, 4:0, 5:1, 6:0, 7:1} },
+        { name:"Google Calendar", icon:"calendar",   scope:"Jadwal & pengingat",       perms:{1:1, 2:0, 3:0, 4:2, 5:1, 6:0, 7:1} },
+        { name:"ElevenLabs",      icon:"elevenlabs", scope:"Text-to-speech untuk VO",  perms:{1:0, 2:0, 3:2, 4:0, 5:0, 6:1, 7:0} },
+        { name:"Spotify",         icon:"spotify",    scope:"Playlist & pemutaran",     perms:{1:0, 2:0, 3:1, 4:2, 5:0, 6:0, 7:0} },
+        { name:"Facebook",        icon:"facebook",   scope:"Profil, Page & Marketplace", perms:{1:0, 2:0, 3:1, 4:1, 5:0, 6:1, 7:0} },
+        { name:"Instagram",       icon:"instagram",  scope:"Konten & penjadwalan pos", perms:{1:0, 2:0, 3:1, 4:1, 5:0, 6:1, 7:0} }
+      ];
+      var PERM_LABEL = ["Tanpa akses","Baca","Baca + Tulis"];
+      var APPROVALS = [
+        { id:"a1", agent:1, icon:"gmail", action:"Kirim email ke editor jurnal",
+          body:"Agen Riset ingin mengirim email tindak lanjut revisi artikel ke editor jurnal.",
+          detail:"Gmail · send → editor@jurnal-isf.example · subjek: \"Tindak lanjut revisi manuskrip\"", time:"09.12" },
+        { id:"a2", agent:2, icon:"github", action:"Push ke repo gadget-sehat",
+          body:"Agen Kode selesai menyiapkan perbaikan dan meminta izin push ke branch main.",
+          detail:"GitHub · push → elhakim45/gadget-sehat · 3 berkas berubah", time:"08.58" },
+        { id:"a3", agent:3, icon:"elevenlabs", action:"Buat voice-over (ElevenLabs)",
+          body:"Agen Video akan memakai 1.240 kredit ElevenLabs untuk VO episode berikutnya.",
+          detail:"ElevenLabs · tts → 1.240 kredit · suara Indonesia · ±85 detik", time:"08.31" }
+      ];
+
+      var THEMES = [
+        { id:"zamrud",  name:"Zamrud",       desc:"Hijau teal tenang — tema bawaan MuseDeck",        bg:"#F2F4F2", surface:"#FFFFFF", accent:"#0B6E5D", dark:false },
+        { id:"samudra", name:"Samudra",      desc:"Biru laut yang fokus & profesional",              bg:"#EEF3F8", surface:"#FFFFFF", accent:"#1D5FA8", dark:false },
+        { id:"senja",   name:"Senja",        desc:"Terracotta hangat seperti cahaya sore",           bg:"#FBF2EA", surface:"#FFFFFF", accent:"#BC4E24", dark:false },
+        { id:"anggrek", name:"Anggrek",      desc:"Ungu plum elegan untuk suasana kreatif",          bg:"#F3EFF8", surface:"#FFFFFF", accent:"#6D3FA0", dark:false },
+        { id:"emas",    name:"Emas Klasik",  desc:"Krem & emas — hangat dan berkelas",               bg:"#FAF6E8", surface:"#FFFFFF", accent:"#8C6D0F", dark:false },
+        { id:"malam",   name:"Malam Arang",  desc:"Gelap arang dengan aksen emas, nyaman di mata",   bg:"#14181B", surface:"#1F2529", accent:"#D9A62E", dark:true },
+        { id:"samudra-malam", name:"Samudra Malam", desc:"Biru malam pekat — fokus & tenang untuk pemakaian lama", bg:"#0C1521", surface:"#152335", accent:"#5BA8E8", dark:true },
+        { id:"zamrud-malam",  name:"Zamrud Malam",  desc:"Hutan gelap dengan aksen hijau mint yang segar",        bg:"#0B1812", surface:"#13251C", accent:"#35C48D", dark:true },
+        { id:"anggrek-malam", name:"Anggrek Malam", desc:"Ungu malam dalam — kreatif & elegan di cahaya redup",    bg:"#171024", surface:"#231735", accent:"#B78CFF", dark:true },
+        { id:"senja-malam",   name:"Senja Malam",   desc:"Cokelat kopi hangat dengan aksen jingga lembut",         bg:"#1A120C", surface:"#281B12", accent:"#E8955A", dark:true }
+      ];
+      var state = {
+        screen:"beranda",
+        activeAgent:1,
+        council:false,
+        waAgent:1,
+        widgetAgent:1,
+        failoverMode:(function(){ try { return localStorage.getItem("md_failover") || "ask"; } catch(e){ return "ask"; } })(),
+        voiceMode:false,
+        waVoiceMode:false,
+        widgetVoiceMode:false,
+        autoSpeak:(function(){ try { return localStorage.getItem("md_autospeak") !== "0"; } catch(e){ return true; } })(),
+        autoOptIn:{},
+        theme:"zamrud",
+        approvals:(function(){ try { var raw = localStorage.getItem("md_approvals"); if (raw) { var arr = JSON.parse(raw); if (Array.isArray(arr)) return arr; } } catch(e){} return APPROVALS.slice(); })()
+      };
+      var ARCHIVED = [
+        { id:8, name:"Agen Proyek", short:"Proyek", role:"Proyek lama — diarsipkan", color:"#7A756B", quota:50, reset:"pulih 09.00 WIB",
+          greet:"Aku dipulihkan dari arsip — memori dan riwayat chat-ku masih utuh seperti saat diarsipkan.",
+          brain:"tulis" }
+      ];
+
+      /* ================= HELPERS ================= */
+      function $(s, r){ return (r||document).querySelector(s); }
+      function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+      function agentById(id){ for (var i=0;i<AGENTS.length;i++) if (AGENTS[i].id===id) return AGENTS[i]; return AGENTS[0]; }
+      function initials(a){ return a.short.slice(0,1); }
+      function quotaClass(q){ return q<=0 ? "out" : (q<40 ? "low" : ""); }
+      function dotClass(q){ return q<=0 ? "limit" : (q<40 ? "warn" : "ok"); }
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      var toastTimer = null;
+      function toast(msg){
+        var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 3200);
+      }
+
+      /* ================= NAVIGATION ================= */
+      var HEAD = {
+        beranda:["MuseDeck","slot agen aktif"],
+        chat:["Chat",""],
+        konektor:["Connector Broker","Katalog terbuka · dipasang 1× di Hub"],
+        persetujuan:["Pusat Persetujuan","aksi tulis semua agen"],
+        lainnya:["Saluran & Lainnya","Pengaturan & tema · WhatsApp · widget"]
+      };
+      function go(screen, sub){
+        state.screen = screen;
+        var pscrEl = $("#phoneScreen"); if (pscrEl) pscrEl.setAttribute("data-screen", screen);
+        $$("#screens .screen").forEach(function(s){ s.classList.remove("on"); });
+        $("#chatWrap").classList.toggle("on", screen==="chat");
+        $("#screens").style.display = screen==="chat" ? "none" : "";
+        if (screen!=="chat") $("#scr-"+screen).classList.add("on");
+        $$("#tabbar button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-goto")===screen); });
+        $$("#screenNav button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-goto")===screen); });
+        var h = HEAD[screen];
+        $("#headTitle").textContent = h[0];
+        $("#headSub").textContent = screen==="beranda"
+          ? AGENTS.filter(function(a){return a.quota>0;}).length + " dari 10 slot agen aktif"
+          : (screen==="chat" ? chatHeadSub() : h[1]);
+        if (screen==="lainnya" && sub) showSub(sub);
+        if (screen!=="lainnya") showSub("menu");
+        mascotForScreen(screen);
+        $("#screens").scrollTop = 0;
+      }
+      function chatHeadSub(){
+        if (state.council) return "Mode Dewan · 3 agen menjawab";
+        var a = agentById(state.activeAgent);
+        return "Bicara dengan " + a.name + " · kuota " + a.quota + "%";
+      }
+      function showSub(name){
+        $$("#scr-lainnya .subview").forEach(function(v){ v.classList.remove("on"); });
+        var el = $("#sub-"+name); if (el) el.classList.add("on");
+      }
+      document.addEventListener("click", function(e){
+        var g = e.target.closest("[data-goto]");
+        if (g){
+          if (g.getAttribute("data-mode")==="dewan") setCouncil(true);
+          go(g.getAttribute("data-goto"), g.getAttribute("data-sub"));
+          return;
+        }
+        var s = e.target.closest("[data-sub]");
+        if (s){ showSub(s.getAttribute("data-sub")); $("#screens").scrollTop = 0; return; }
+        if (e.target.closest("[data-back]")){ showSub("menu"); $("#screens").scrollTop = 0; }
+      });
+      $("#apprBanner").addEventListener("click", function(){ go("persetujuan"); });
+      $("#menuExport").addEventListener("click", function(){ toast("Ekspor terenkripsi disiapkan — berkas cadangan Hub berisi konfigurasi 10 slot (Tahap 1)."); });
+      $("#menuTemplate").addEventListener("click", function(){ toast("Template spesialisasi akan mengisi slot kosong 8–10 dengan persona + konektor siap pakai (Tahap 1)."); });
+
+      /* ================= BERANDA: SLOT GRID ================= */
+      function renderSlots(){
+        var pill = $("#slotCountPill");
+        if (pill) pill.textContent = AGENTS.length + " / 10 terisi";
+        var html = "";
+        AGENTS.forEach(function(a){
+          html += '<button class="slot" data-slot="'+a.id+'">'
+            + '<span class="top"><span class="avatar" style="background:'+a.color+'">'+initials(a)+'</span>'
+            + '<span class="dot '+dotClass(a.quota)+'"></span></span>'
+            + '<span><b>'+a.name+'</b><br /><span class="role">'+a.role+'</span></span>'
+            + '<span class="qbar"><i class="'+quotaClass(a.quota)+'" style="width:'+a.quota+'%"></i></span>'
+            + '<span class="qmeta"><span>Kuota '+a.quota+'%</span><span>'+(a.quota<=0 ? a.reset : "")+'</span></span>'
+            + '</button>';
+        });
+        for (var i=AGENTS.length+1; i<=10; i++){
+          html += '<button class="slot empty" data-empty="'+i+'"><span class="plus">+</span><b>Slot '+i+' kosong</b><span>Ketuk untuk memasang template agen baru</span></button>';
+        }
+        $("#slotGrid").innerHTML = html;
+        $$("#slotGrid .slot[data-slot]").forEach(function(el){
+          el.addEventListener("click", function(){
+            var id = parseInt(el.getAttribute("data-slot"),10);
+            var a = agentById(id);
+            if (a.quota<=0){ toast(a.name + " sedang limit (" + a.reset + "). Failover akan memakai Agen Cadangan."); }
+            setActiveAgent(id);
+            setCouncil(false);
+            go("chat");
+          });
+        });
+        $$("#slotGrid .slot[data-empty]").forEach(function(el){
+          el.addEventListener("click", function(){
+            toast("Slot " + el.getAttribute("data-empty") + " kosong — di aplikasi asli, di sini kamu memilih template (Dosen, Programmer, Produser Video, …). Batas keras: 10 slot.");
+          });
+        });
+        renderWidgetDots();
+      }
+      function renderArchive(){
+        var box = $("#archiveList");
+        if (!ARCHIVED.length){
+          box.innerHTML = '<p class="hint" style="margin:0;">Tidak ada slot terarsip. Mengarsipkan slot membebaskan jatah 10 slot aktif tanpa menghapus memori &amp; riwayatnya.</p>';
+          return;
+        }
+        var html = "";
+        ARCHIVED.forEach(function(a){
+          html += '<div class="archrow"><span class="avatar" style="background:'+a.color+'">'+initials(a)+'</span>'
+            + '<span class="t"><b>'+a.name+'</b><span>Diarsipkan · memori &amp; riwayat tetap tersimpan</span></span>'
+            + '<button class="btn ghost" data-restore="'+a.id+'" style="min-height:2.3rem; padding:7px 12px;">Pulihkan slot</button></div>';
+        });
+        box.innerHTML = html;
+        $$("#archiveList [data-restore]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var id = parseInt(b.getAttribute("data-restore"),10);
+            var a = null;
+            ARCHIVED = ARCHIVED.filter(function(x){ if (x.id===id){ a = x; return false; } return true; });
+            if (!a) return;
+            AGENTS.push(a);
+            renderSlots(); renderRail(); renderArchive(); renderConnectors();
+            toast(a.name + " dipulihkan dari arsip — sekarang " + AGENTS.length + " dari 10 slot aktif. Slot terarsip memang tidak dihitung dari batas 10.");
+          });
+        });
+      }
+      $("#btnSimLimit").addEventListener("click", function(){
+        var a = agentById(1);
+        if (a.quota<=0){ toast("Agen Riset sudah limit. Pulihkan dulu kuotanya."); return; }
+        a.quota = 0;
+        renderSlots(); renderRail();
+        toast("Simulasi: kuota Agen Riset habis (pulih 12.10 WIB). Router menandai slot ini limit — coba kirim pesan di Chat.");
+      });
+      $("#btnResetQuota").addEventListener("click", function(){
+        agentById(1).quota = 34;
+        renderSlots(); renderRail();
+        toast("Kuota Agen Riset dipulihkan ke 34% (simulasi jam pulih kuota).");
+      });
+
+      function setFailoverMode(m){
+        state.failoverMode = m;
+        $("#foAsk").classList.toggle("active", m==="ask");
+        $("#foAuto").classList.toggle("active", m==="auto");
+        toast(m==="ask"
+          ? "Mode failover: tanya dulu (default PRD). Kamu akan diminta izin sebelum percakapan dipindah."
+          : "Mode failover: otomatis untuk semua slot. Ingat, rekomendasi PRD adalah tanya dulu — otomatis sebaiknya opt-in per slot.");
+      }
+      $("#foAsk").addEventListener("click", function(){ setFailoverMode("ask"); });
+      $("#foAuto").addEventListener("click", function(){ setFailoverMode("auto"); });
+      $("#optInToggle").addEventListener("click", function(){
+        var on = !state.autoOptIn[1];
+        state.autoOptIn[1] = on;
+        var b = $("#optInToggle");
+        b.textContent = on ? "Aktif" : "Nonaktif";
+        b.className = "pill" + (on ? "" : " grey");
+        toast(on
+          ? "Opt-in aktif: khusus Agen Riset, failover berjalan otomatis tanpa ditanya."
+          : "Opt-in Agen Riset dimatikan — failover untuknya kembali tanya dulu.");
+      });
+      $("#btnAddConn").addEventListener("click", function(){
+        toast("Katalog konektor terbuka: konektor baru dipasang sekali di Hub (token masuk vault), lalu izin per agennya bisa langsung diatur di daftar ini.");
+      });
+
+      /* ================= CHAT ================= */
+      function renderRail(){
+        var html = "";
+        AGENTS.forEach(function(a){
+          html += '<button class="agentchip'+(a.id===state.activeAgent && !state.council ? " active":"")+'" data-agent="'+a.id+'">'
+            + '<span class="avatar" style="background:'+a.color+'">'+initials(a)
+            + '<span class="mini-dot" style="background:'+(a.quota<=0 ? "#C2432B" : (a.quota<40 ? "#E0A83E" : "#2E9E5B"))+'"></span></span>'
+            + '<span>'+a.short+'</span></button>';
+        });
+        $("#agentRail").innerHTML = html;
+        $$("#agentRail .agentchip").forEach(function(el){
+          el.addEventListener("click", function(){
+            setCouncil(false);
+            setActiveAgent(parseInt(el.getAttribute("data-agent"),10));
+          });
+        });
+      }
+      function setActiveAgent(id){
+        state.activeAgent = id;
+        renderRail();
+        if (state.screen==="chat") $("#headSub").textContent = chatHeadSub();
+        var a = agentById(id);
+        var pscr = $("#phoneScreen"); if (pscr) pscr.style.setProperty("--mascot-accent", a.color);
+        pushMsg("ai", a, a.greet);
+      }
+      function setCouncil(on){
+        state.council = on;
+        $("#modeSingle").classList.toggle("active", !on);
+        $("#modeCouncil").classList.toggle("active", on);
+        renderRail();
+        if (state.screen==="chat") $("#headSub").textContent = chatHeadSub();
+        if (on) pushSystem("Mode Dewan aktif — pertanyaanmu akan dijawab Agen Riset, Agen Kode, dan Agen Dosen, lalu dirangkum.");
+      }
+      $("#modeSingle").addEventListener("click", function(){ setCouncil(false); });
+      $("#modeCouncil").addEventListener("click", function(){ setCouncil(true); });
+
+      function scrollChat(){ var s = $("#chatScroll"); s.scrollTop = s.scrollHeight; }
+      function whoHtml(a){
+        return '<span class="who"><span class="avatar" style="background:'+a.color+'">'+initials(a)+'</span>'+a.name+'</span>';
+      }
+      function pushMsg(kind, a, text){
+        var d = document.createElement("div");
+        d.className = "msg " + kind;
+        d.innerHTML = (kind==="ai" && a ? whoHtml(a) : "") + esc(text);
+        if (kind==="ai"){
+          var who = d.querySelector(".who");
+          if (who){
+            var sb = document.createElement("button");
+            sb.type = "button";
+            sb.className = "speak-btn";
+            sb.setAttribute("aria-label","Dengarkan balasan ini dengan suara");
+            sb.title = "Dengarkan dengan suara";
+            sb.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12"/></svg>';
+            (function(btn, txt){
+              btn.addEventListener("click", function(){ speakText(txt, btn); });
+            })(sb, text);
+            who.appendChild(sb);
+          }
+          if (state.voiceMode && state.autoSpeak && !state.council){
+            speakText(text, null);
+          }
+        }
+        $("#chatLog").appendChild(d);
+        scrollChat();
+        if (kind==="ai" && !state.voiceMode) mascotReact("happy", robotById(state.robot).name + ": jawaban dari " + (a ? a.name : "agen") + " sudah jadi — silakan dibaca!", 2200);
+        return d;
+      }
+      function pushSystem(text){
+        var d = document.createElement("div");
+        d.className = "msg system";
+        d.textContent = text;
+        $("#chatLog").appendChild(d);
+        scrollChat();
+      }
+      function pushTyping(a){
+        setMascot("thinking", (a ? a.name : "Agen") + " sedang menyusun jawaban — " + robotById(state.robot).name + " ikut berpikir keras.", false);
+        var d = document.createElement("div");
+        d.className = "msg ai";
+        d.innerHTML = (a ? whoHtml(a) : "") + '<span class="typing"><i></i><i></i><i></i></span>';
+        $("#chatLog").appendChild(d);
+        scrollChat();
+        return d;
+      }
+
+      function brainReply(a, q){
+        var t = q.toLowerCase();
+        if (a.brain==="riset"){
+          if (t.indexOf("email")>=0 || t.indexOf("gmail")>=0) return "Kucek lewat Broker (Gmail · izin Baca+Tulis untukku). Ada 2 email baru: tindak lanjut revisi dari editor jurnal dan undangan reviewer. Mau kubuatkan draf balasannya? Mengirimnya tetap butuh persetujuanmu di tab Setuju.";
+          if (t.indexOf("jurnal")>=0 || t.indexOf("artikel")>=0 || t.indexOf("zakat")>=0) return "Untuk manuskrip zakat & Islamic social finance, struktur IMRAD-mu sudah rapi. Bagian yang paling sering diminta editor: mempertegas kontribusi pada literatur asnaf. Mau kita bedah abstraknya dulu?";
+          return "Kucatat sebagai konteks penelitian. Aku bisa mengakses Drive dan Gmail-mu lewat Broker — sebut saja berkas atau kata kuncinya, nanti kucarikan.";
+        }
+        if (a.brain==="kode"){
+          if (t.indexOf("github")>=0 || t.indexOf("repo")>=0 || t.indexOf("push")>=0) return "Lewat Broker, GitHub-ku berizin Baca+Tulis. Terakhir kulihat repo gadget-sehat bersih di main. Kalau ada perubahan, push-nya akan antre dulu di Pusat Persetujuan sebelum benar-benar terkirim.";
+          if (t.indexOf("bug")>=0 || t.indexOf("error")>=0) return "Kirimkan pesan error-nya, nanti kutelusuri. Kalau perlu membuka berkas repo, aku pakai konektor GitHub yang sama dengan yang terpasang di Hub — tidak perlu login ulang.";
+          return "Siap. Jelaskan fitur atau perbaikannya — aku akan menyusun rencana, menulis kode, dan menyiapkan push untuk persetujuanmu.";
+        }
+        if (a.brain==="video"){
+          if (t.indexOf("suara")>=0 || t.indexOf("vo")>=0 || t.indexOf("elevenlabs")>=0) return "VO bisa kubuat lewat ElevenLabs (terpasang sekali di Broker, izinku Baca+Tulis). Standar kita: isi hanya VO tanpa musik latar; suara intro bawaan tetap dipertahankan.";
+          return "Untuk episode berikutnya, kirim nomor dan naskahnya. Elemen akan muncul pop-in sinkron kata per kata, mengikuti pipeline animasi yang sudah kita sepakati.";
+        }
+        if (a.brain==="dosen"){
+          if (t.indexOf("soal")>=0 || t.indexOf("bank")>=0) return "Bank soal Mizan Produk LKS (100 soal) dan Mawaris (100 soal) sudah hasil telaah dan tersinkron ke aplikasi. Kunci Q87 mengikuti Fatwa DSN-MUI 153/2022. Mau menambah topik yang belum ter-cover, misalnya salam/istishna' atau rahn?";
+          return "Siap membantu materi kuliah: silabus, slide, sampai bank soal dengan kunci yang diverifikasi ke fatwa. Mulai dari topik apa?";
+        }
+        if (a.brain==="keluarga"){
+          if (t.indexOf("jadwal")>=0 || t.indexOf("kalender")>=0) return "Kulihat di Google Calendar lewat Broker (izinku Baca+Tulis): tidak ada bentrok minggu ini. Mau kutambahkan acara baru?";
+          return "Bisa kubantu: jadwal keluarga, pengingat, daftar belanja, sampai memutar playlist lewat Spotify. Sebut saja kebutuhannya.";
+        }
+        if (a.brain==="cadangan"){
+          return "Aku melanjutkan dengan konteks yang dibawa dari agen sebelumnya, jadi kamu tidak perlu mengulang cerita. Lanjutkan saja pertanyaannya.";
+        }
+        return "Baik, kuterima. Aku akan menyusunnya dengan gaya dan konteks yang sudah tersimpan di slot-ku — hasilnya bisa kamu periksa sebelum dipakai.";
+      }
+
+      var councilReplies = [
+        { id:1, text:"Dari sisi riset: pertanyaan ini layak dijawab dengan data. Aku bisa menarik sumber dari Drive dan email lewat Broker, lalu menyusunnya jadi kerangka jawaban yang bisa diverifikasi." },
+        { id:2, text:"Dari sisi teknis: ini bisa diotomatiskan. Aku akan menyiapkan alur dan kodenya; aksi tulis apa pun tetap menunggu persetujuanmu di Pusat Persetujuan." },
+        { id:5, text:"Dari sisi pengajaran: jawabannya sebaiknya disusun bertahap — konsep dulu, baru contoh. Dengan begitu hasilnya bisa langsung dipakai ulang sebagai materi." }
+      ];
+
+      function doFailover(from, backup, text){
+        setMascot("alert", from.name + " kena limit — " + robotById(state.robot).name + " membantu memindahkan percakapan ke " + backup.name + ".", false);
+        pushSystem("Router memindahkan percakapan dari " + from.name + " ke " + backup.name + " — konteks tetap dibawa.");
+        state.activeAgent = backup.id;
+        renderRail();
+        $("#headSub").textContent = chatHeadSub();
+        var tp = pushTyping(backup);
+        setTimeout(function(){
+          tp.remove();
+          pushMsg("ai", backup, "Melanjutkan dari " + from.name + " — " + brainReply(backup, text));
+        }, 1100);
+      }
+
+      $("#composer").addEventListener("submit", function(e){
+        e.preventDefault();
+        var inp = $("#chatInput");
+        var text = inp.value.trim();
+        if (!text) return;
+        inp.value = "";
+        pushMsg("me", null, text);
+
+        if (state.council){
+          var delay = 500;
+          councilReplies.forEach(function(cr){
+            var a = agentById(cr.id);
+            var tp = pushTyping(a);
+            setTimeout(function(){ tp.remove(); pushMsg("ai", a, cr.text); }, delay);
+            delay += 1100;
+          });
+          setTimeout(function(){
+            var d = document.createElement("div");
+            d.className = "msg ai consensus";
+            d.innerHTML = '<b class="t">KONSENSUS DEWAN</b><br />Ketiga agen sepakat: mulai dari kerangka yang terverifikasi (Riset), otomatiskan prosesnya (Kode), dan susun hasilnya bertahap agar bisa dipakai ulang (Dosen). Perbedaan hanya pada urutan pengerjaan — bukan pada tujuannya.';
+            $("#chatLog").appendChild(d);
+            scrollChat();
+          }, delay + 500);
+          return;
+        }
+
+        var a = agentById(state.activeAgent);
+        if (a.quota<=0){
+          var backup = agentById(7);
+          var auto = state.failoverMode==="auto" || state.autoOptIn[a.id];
+          if (!auto){
+            var ask = document.createElement("div");
+            ask.className = "msg system";
+            ask.innerHTML = "⚠ " + a.name + " kena limit kuota (" + a.reset + "). Pesanmu belum terkirim.<br />Pindahkan percakapan ke " + backup.name + " sekarang, atau antrekan pesan ini sampai kuota pulih?"
+              + '<span class="askrow"><button type="button" class="mv">Pindah ke ' + backup.name + '</button>'
+              + '<button type="button" class="alt q">Antrekan saja</button></span>';
+            $("#chatLog").appendChild(ask);
+            scrollChat();
+            var mvBtn = ask.querySelector(".mv"), qBtn = ask.querySelector(".q");
+            mvBtn.addEventListener("click", function(){
+              mvBtn.disabled = true; qBtn.disabled = true;
+              doFailover(a, backup, text);
+            });
+            qBtn.addEventListener("click", function(){
+              mvBtn.disabled = true; qBtn.disabled = true;
+              pushSystem("Pesan masuk Antrean Offline — akan dijalankan otomatis begitu kuota " + a.name + " pulih (" + a.reset + "), tanpa perlu kamu kirim ulang.");
+            });
+            return;
+          }
+          doFailover(a, backup, text);
+          return;
+        }
+        a.quota = Math.max(1, a.quota - 2);
+        var tp = pushTyping(a);
+        setTimeout(function(){
+          tp.remove();
+          pushMsg("ai", a, brainReply(a, text));
+          renderSlots();
+        }, 900);
+      });
+
+      /* ================= KONEKTOR ================= */
+      function usedBy(c){
+        var n = 0;
+        AGENTS.forEach(function(a){ if (c.perms[a.id] > 0) n++; });
+        return n;
+      }
+      function renderConnectors(openName){
+        var html = "";
+        CONNECTORS.forEach(function(c){
+          var open = c.name===openName;
+          html += '<div class="conn'+(open?" open":"")+'" data-conn="'+c.name+'">'
+            + '<button class="conn-head"><span class="conn-ic" title="Ikon resmi '+c.name+'">'+(CONN_ICONS[c.icon] || '')+'</span>'
+            + '<span class="t"><b>'+c.name+'</b><span>'+c.scope+'</span></span>'
+            + '<span class="pill'+(usedBy(c)? "" : " grey")+'">'+usedBy(c)+' agen memakai</span></button>'
+            + '<div class="conn-body"><div class="lbl">Izin per agen — diubah sekali, berlaku untuk semua</div>';
+          AGENTS.forEach(function(a){
+            var p = c.perms[a.id] || 0;
+            html += '<div class="permrow"><span class="avatar" style="background:'+a.color+'">'+initials(a)+'</span>'
+              + '<span class="nm">'+a.name+'</span><span class="seg" data-seg="'+c.name+':'+a.id+'">'
+              + '<button data-p="0" class="'+(p===0?"on":"")+'">—</button>'
+              + '<button data-p="1" class="'+(p===1?"on":"")+'">Baca</button>'
+              + '<button data-p="2" class="'+(p===2?"on":"")+'">+Tulis</button>'
+              + '</span></div>';
+          });
+          html += '<p class="hint" style="margin:8px 0 0;">Token tersimpan di vault Hub. Agen tidak pernah memegang token — Broker mengeksekusi dan mencatat setiap panggilan.</p></div></div>';
+        });
+        $("#connList").innerHTML = html;
+        $$("#connList .conn-head").forEach(function(h){
+          h.addEventListener("click", function(){
+            var card = h.parentElement;
+            var wasOpen = card.classList.contains("open");
+            $$("#connList .conn").forEach(function(x){ x.classList.remove("open"); });
+            if (!wasOpen) card.classList.add("open");
+          });
+        });
+        $$("#connList .seg button").forEach(function(b){
+          b.addEventListener("click", function(){
+            var parts = b.parentElement.getAttribute("data-seg").split(":");
+            var cName = parts[0], aId = parseInt(parts[1],10), p = parseInt(b.getAttribute("data-p"),10);
+            var conn = null;
+            CONNECTORS.forEach(function(c){ if (c.name===cName) conn = c; });
+            conn.perms[aId] = p;
+            var a = agentById(aId);
+            var now = new Date();
+            var hh = String(now.getHours()).padStart(2,"0"), mm = String(now.getMinutes()).padStart(2,"0");
+            $("#auditLog").innerHTML = '<b style="color:var(--app-ink);">'+hh+'.'+mm+'</b> · Izin diubah: '+a.name+' → '+cName+' = <i>'+PERM_LABEL[p]+'</i><br />' + $("#auditLog").innerHTML;
+            renderConnectors(cName);
+            mascotReact("working", robotById(state.robot).name + " mencatat perubahan izin " + cName + " untuk " + a.name + " ke audit log Broker.", 2800);
+            toast("Izin " + cName + " untuk " + a.name + " → " + PERM_LABEL[p] + ". Berlaku seketika untuk semua saluran.");
+          });
+        });
+      }
+
+      /* ================= PERSETUJUAN ================= */
+      function renderApprovals(){
+        var list = $("#apprList");
+        $("#apprBadge").textContent = state.approvals.length;
+        $("#apprBadge").style.display = state.approvals.length ? "grid" : "none";
+        $("#apprCountTxt").textContent = state.approvals.length;
+        $("#apprBanner").style.display = state.approvals.length ? "flex" : "none";
+        if (!state.approvals.length){
+          list.innerHTML = '<div class="empty-state"><b>Antrean bersih</b><span>Semua aksi agen sudah kamu putuskan.<br />Permintaan baru akan muncul di sini sebelum dijalankan.</span></div>';
+          return;
+        }
+        var html = "";
+        state.approvals.forEach(function(ap){
+          var a = agentById(ap.agent);
+          html += '<div class="appr"><div class="hd"><span class="avatar" style="background:'+a.color+'">'+initials(a)+'</span><b>'+ap.action+'</b><span class="conn-ic sm" title="Ikon resmi konektor">'+(CONN_ICONS[ap.icon] || '')+'</span><time>'+ap.time+'</time></div>'
+            + '<p>'+ap.body+'</p><div class="detail">'+esc(ap.detail)+'</div>'
+            + '<div class="btnrow"><button class="btn" data-decide="ok:'+ap.id+'">Setujui & jalankan</button>'
+            + '<button class="btn danger" data-decide="no:'+ap.id+'">Tolak</button></div></div>';
+        });
+        list.innerHTML = html;
+        $$("#apprList [data-decide]").forEach(function(b){
+          b.addEventListener("click", function(){
+            var parts = b.getAttribute("data-decide").split(":");
+            var ap = null;
+            state.approvals.forEach(function(x){ if (x.id===parts[1]) ap = x; });
+            state.approvals = state.approvals.filter(function(x){ return x.id!==parts[1]; });
+            renderApprovals();
+            if (state.approvals.length) setMascot("alert", "Satu keputusan selesai — masih ada " + state.approvals.length + " aksi menunggu persetujuanmu.", true);
+            else mascotReact("happy", "Antrean persetujuan bersih! " + robotById(state.robot).name + " senang semua aksi sudah diputuskan.", 2800);
+            toast(parts[0]==="ok"
+              ? "Disetujui — Broker menjalankan: " + ap.action + ". Tercatat di audit log."
+              : "Ditolak — agen diberi tahu dan aksi dibatalkan: " + ap.action + ".");
+          });
+        });
+      }
+
+      /* ================= WHATSAPP ================= */
+      $("#waForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var inp = $("#waInput");
+        var text = inp.value.trim();
+        if (!text) return;
+        var waVoice = !!window.__waVoice || state.waVoiceMode; window.__waVoice = false;
+        inp.value = "";
+        var log = $("#waLog");
+        var me = document.createElement("div");
+        me.className = "wa-msg me";
+        me.innerHTML = esc(text) + "<time>09.41</time>";
+        log.appendChild(me);
+        var m = text.match(/\/agen\s+(\d+)/i);
+        setTimeout(function(){
+          var ai = document.createElement("div");
+          ai.className = "wa-msg ai";
+          if (m){
+            var target = agentById(parseInt(m[1],10));
+            state.waAgent = target.id;
+            $("#waAgentName").textContent = target.name;
+            ai.innerHTML = "Siap — chat ini sekarang terhubung ke <b>" + target.name + "</b>. Pemetaan tersimpan, jadi balasan berikutnya tetap dari agen ini sampai kamu pindah lagi.<time>09.41</time>";
+          } else {
+            var a = agentById(state.waAgent);
+            ai.innerHTML = "<b>" + a.name + ":</b> " + esc(brainReply(a, text)) + "<time>09.41</time>";
+          }
+          log.appendChild(ai);
+          if (waVoice && state.autoSpeak){
+            speakText(ai.textContent.replace(/\d{2}\.\d{2}\s*$/, "").trim(), null);
+          }
+        }, 700);
+      });
+
+      /* ================= WIDGET ================= */
+      function renderWidgetAgents(){
+        var html = "";
+        AGENTS.slice(0,5).forEach(function(a){
+          html += '<button class="wav'+(a.id===state.widgetAgent?" sel":"")+'" data-wagent="'+a.id+'" style="background:'+a.color+'" aria-label="'+a.name+'">'+initials(a)
+            + '<i style="background:'+(a.quota<=0 ? "#E05B3A" : (a.quota<40 ? "#E0A83E" : "#39C26D"))+'"></i></button>';
+        });
+        $("#wAgentRow").innerHTML = html;
+        $$("#wAgentRow [data-wagent]").forEach(function(b){
+          b.addEventListener("click", function(){
+            state.widgetAgent = parseInt(b.getAttribute("data-wagent"),10);
+            var a = agentById(state.widgetAgent);
+            $("#wAskAgent").textContent = a.name;
+            state.activeAgent = a.id;
+            renderWidgetAgents();
+            toast("Widget: agen aktif diganti ke " + a.name + " — tersinkron ke aplikasi & WhatsApp.");
+          });
+        });
+      }
+      function renderWidgetDots(){
+        var html = "", sehat = 0, limit = 0;
+        for (var i=0;i<10;i++){
+          if (i < AGENTS.length){
+            var a = AGENTS[i];
+            var col = a.quota<=0 ? "#E05B3A" : (a.quota<40 ? "#E0A83E" : "#39C26D");
+            if (a.quota>0) sehat++; else limit++;
+            html += '<span class="wd" style="background:'+col+'" title="'+a.name+'"></span>';
+          } else {
+            html += '<span class="wd" style="background:rgba(255,255,255,.18)" title="Slot kosong"></span>';
+          }
+        }
+        var dots = $("#wDots"); if (dots) dots.innerHTML = html;
+        var cap = $("#wQuotaCap"); if (cap) cap.textContent = sehat + " sehat · " + limit + " limit · " + (10-AGENTS.length) + " kosong";
+      }
+      $("#wAskForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var inp = $("#wAskInput");
+        var text = inp.value.trim();
+        if (!text) return;
+        var widgetVoice = !!window.__widgetVoice || state.widgetVoiceMode; window.__widgetVoice = false;
+        inp.value = "";
+        var a = agentById(state.widgetAgent);
+        var ans = $("#wAns");
+        ans.innerHTML = "<b>" + a.name + ":</b> " + esc(brainReply(a, text));
+        ans.classList.add("on");
+        if (widgetVoice && state.autoSpeak){
+          speakText(ans.textContent.trim(), null);
+        }
+      });
+
+      /* ================= PENGATURAN: TEMA ================= */
+      function themeById(id){ for (var i=0;i<THEMES.length;i++) if (THEMES[i].id===id) return THEMES[i]; return THEMES[0]; }
+      function renderThemes(){
+        var html = "";
+        THEMES.forEach(function(t){
+          var active = t.id===state.theme;
+          html += '<button class="theme-card'+(active?' active':'')+'" data-theme="'+t.id+'" aria-pressed="'+active+'">'
+            + '<span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>'
+            + '<span class="swatches"><span class="sw main" style="background:'+t.accent+'"></span><span class="sw" style="background:'+t.bg+'"></span><span class="sw" style="background:'+t.surface+'"></span></span>'
+            + '<span><b>'+t.name+'</b><span class="desc">'+t.desc+'</span></span>'
+            + '<span class="mode-tag'+(t.dark?'':' light')+'">'+(t.dark?'Mode malam':'Mode terang')+'</span>'
+            + '</button>';
+        });
+        var grid = $("#themeGrid"); if (grid) grid.innerHTML = html;
+        $$("#themeGrid [data-theme]").forEach(function(b){
+          b.addEventListener("click", function(){ applyTheme(b.getAttribute("data-theme"), true); });
+        });
+      }
+      function applyTheme(id, announce){
+        state.theme = id;
+        var t = themeById(id);
+        document.documentElement.setAttribute("data-theme", id);
+        var pill = $("#activeThemePill"); if (pill) pill.textContent = t.name;
+        var pv = $("#previewThemeName"); if (pv) pv.textContent = t.name;
+        var mn = $("#menuThemeName"); if (mn) mn.textContent = t.name;
+        renderThemes();
+        if (announce) mascotReact("happy", "Tema \"" + t.name + "\" terpasang — tampilan aplikasi dan aksen robot ikut disegarkan!", 2600);
+        if (announce) toast("Tema \"" + t.name + "\" diterapkan — warna seluruh aplikasi, widget, dan aksen Hub sekarang memakai kombinasi ini.");
+      }
+      var pvBtn = $("#previewBtn");
+      if (pvBtn) pvBtn.addEventListener("click", function(){ toast("Ini contoh tombol utama pada tema \"" + themeById(state.theme).name + "\"."); });
+
+      /* ================= SUARA: DIKTE & BALASAN SUARA (dua arah) ================= */
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      var activeRec = null, activeMicBtn = null, simTimer = null;
+      var SAMPLE_PHRASES = [
+        "Tolong rangkum email terbaru dari editor jurnal",
+        "Jelaskan perbedaan zakat mal dan zakat fitrah",
+        "Cek pull request terakhir di repo gadget-sehat",
+        "Buatkan outline artikel tentang Islamic social finance dan wakaf",
+        "Apa agenda keluarga minggu ini?"
+      ];
+      var sampleIdx = 0;
+      function setVoicePanelState(mode, status, live){
+        var p = $("#voicePanel");
+        p.classList.toggle("listening", mode==="listening");
+        p.classList.toggle("speaking", mode==="speaking");
+        if (status) $("#voiceStatus").textContent = status;
+        if (live !== undefined && live !== null) $("#voiceLive").textContent = live;
+        var tb = $("#voiceTalkBtn");
+        if (tb) tb.textContent = mode==="listening" ? "🔴 Mendengarkan… ketuk untuk selesai" : "🎙️ Mulai Bicara";
+      }
+      function clearMicState(){
+        if (activeMicBtn) activeMicBtn.classList.remove("listening");
+        activeMicBtn = null; activeRec = null;
+        clearTimeout(simTimer);
+        var cm = $("#chatMicBtn"); if (cm) cm.classList.remove("listening");
+      }
+      function stopSpeaking(){
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        $$(".speak-btn.playing").forEach(function(b){ b.classList.remove("playing"); });
+        if (state.voiceMode) setVoicePanelState("", "Mode Ngobrol Suara aktif", "Ketuk “Mulai Bicara” untuk melanjutkan percakapan.");
+      }
+      /* Balasan suara memakai mesin RD bawaan perangkat (Bahasa Indonesia) — BUKAN ElevenLabs, jadi tidak memakan kuota kredit. */
+      function speakText(text, btn){
+        if (!text) return;
+        var clean = String(text).replace(/\s+/g," ").trim();
+        if (!("speechSynthesis" in window)){
+          if (btn) btn.classList.add("playing");
+          if (state.voiceMode) setVoicePanelState("speaking", "Agen menjawab dengan suara…", "“" + clean + "”");
+          setMascot("speaking", robotById(state.robot).name + " membacakan jawaban ini dengan suara RD Bahasa Indonesia.", false);
+          setTimeout(function(){
+            revertMascot();
+            if (btn) btn.classList.remove("playing");
+            if (state.voiceMode) setVoicePanelState("", "Giliranmu — silakan bicara", "Ketuk “Mulai Bicara”, atau biarkan kosong dan ketuk lagi untuk mengulang.");
+          }, Math.min(6000, 1200 + clean.length * 45));
+          return;
+        }
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(clean);
+        u.lang = "id-ID"; u.rate = 1.02;
+        try {
+          var vs = window.speechSynthesis.getVoices();
+          for (var i=0;i<vs.length;i++){ if (/^id(-|_)/i.test(vs[i].lang)){ u.voice = vs[i]; break; } }
+        } catch(e){}
+        u.onstart = function(){
+          if (btn) btn.classList.add("playing");
+          setMascot("speaking", robotById(state.robot).name + " membacakan jawaban ini dengan suara RD Bahasa Indonesia.", false);
+          if (state.voiceMode) setVoicePanelState("speaking", "Agen menjawab dengan suara…", "“" + clean + "”");
+        };
+        u.onend = u.onerror = function(){
+          revertMascot();
+          if (btn) btn.classList.remove("playing");
+          if (state.voiceMode) setVoicePanelState("", "Giliranmu — silakan bicara", "Jawaban selesai dibacakan. Ketuk “Mulai Bicara” untuk melanjutkan ngobrol.");
+        };
+        window.speechSynthesis.speak(u);
+      }
+      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined){
+        window.speechSynthesis.onvoiceschanged = function(){};
+      }
+      /* Dikte: ketuk mikrofon → bicara → teks terisi. opts: {live:bool, onFinal:function(text)} */
+      function startDictation(inputEl, micBtn, opts){
+        opts = opts || {};
+        if (activeMicBtn === micBtn){ /* ketuk kedua = berhenti */
+          if (activeRec){ try{ activeRec.stop(); }catch(e){} }
+          clearMicState();
+          if (state.voiceMode) setVoicePanelState("", "Mode Ngobrol Suara aktif", "Perekaman dihentikan. Ketuk “Mulai Bicara” untuk mencoba lagi.");
+          return;
+        }
+        if (activeRec){ try{ activeRec.stop(); }catch(e){} }
+        clearMicState();
+        stopSpeakingSoft();
+        setMascot("listening", robotById(state.robot).name + " memasang headphone dan mendengarkan suaramu…", false);
+        micBtn.classList.add("listening");
+        activeMicBtn = micBtn;
+        var oldPh = inputEl.getAttribute("placeholder");
+        inputEl.setAttribute("placeholder", "Mendengarkan… silakan bicara");
+        if (opts.live) setVoicePanelState("listening", "Mendengarkan… bicaralah sekarang", "Suara kamu sedang diubah jadi teks…");
+        function finish(finalText){
+          inputEl.setAttribute("placeholder", oldPh);
+          clearMicState();
+          revertMascot();
+          if (finalText){
+            inputEl.value = finalText;
+            if (opts.live) setVoicePanelState("", "Pesanmu terkirim — agen sedang menjawab", "Kamu berkata: “" + finalText + "”");
+            if (opts.onFinal) opts.onFinal(finalText);
+            else inputEl.focus();
+          } else if (opts.live){
+            setVoicePanelState("", "Mode Ngobrol Suara aktif", "Tidak terdengar apa-apa. Ketuk “Mulai Bicara” dan coba lagi.");
+          }
+        }
+        if (!SR){ /* Simulasi untuk peramban tanpa SpeechRecognition */
+          simTimer = setTimeout(function(){
+            var phrase = SAMPLE_PHRASES[sampleIdx % SAMPLE_PHRASES.length]; sampleIdx++;
+            finish(phrase);
+            toast("Simulasi dikte (peramban ini tidak menyediakan pengenalan suara): “" + phrase + "” — di aplikasi asli, ini suara kamu sendiri yang ditranskrip.");
+          }, 1500);
+          return;
+        }
+        try {
+          var rec = new SR();
+          activeRec = rec;
+          rec.lang = "id-ID"; /* RD Bahasa Indonesia — tetap menangkap istilah Inggris & Arab yang diselipkan di tengah kalimat */
+          rec.interimResults = true;
+          rec.continuous = false;
+          var finalTxt = "";
+          rec.onresult = function(ev){
+            var interim = "";
+            for (var i=ev.resultIndex;i<ev.results.length;i++){
+              if (ev.results[i].isFinal) finalTxt += ev.results[i][0].transcript;
+              else interim += ev.results[i][0].transcript;
+            }
+            var shown = (finalTxt + interim).trim();
+            if (shown){
+              inputEl.value = shown;
+              if (opts.live) setVoicePanelState("listening", "Mendengarkan… bicaralah sekarang", "“" + shown + "”");
+            }
+          };
+          rec.onerror = function(ev){
+            inputEl.setAttribute("placeholder", oldPh);
+            clearMicState();
+            if (ev.error === "not-allowed" || ev.error === "service-not-allowed"){
+              toast("Izin mikrofon ditolak. Aktifkan izin mikrofon untuk situs ini, lalu ketuk mikrofon lagi.");
+              if (opts.live) setVoicePanelState("", "Izin mikrofon diperlukan", "Aktifkan izin mikrofon di peramban, lalu ketuk “Mulai Bicara”.");
+            } else if (ev.error !== "aborted" && ev.error !== "no-speech"){
+              toast("Pengenalan suara bermasalah (" + ev.error + "). Coba lagi.");
+            } else if (opts.live){
+              setVoicePanelState("", "Mode Ngobrol Suara aktif", "Tidak terdengar apa-apa. Ketuk “Mulai Bicara” dan coba lagi.");
+            }
+          };
+          rec.onend = function(){
+            if (activeMicBtn === micBtn) finish(finalTxt.trim());
+          };
+          rec.start();
+        } catch(e){
+          inputEl.setAttribute("placeholder", oldPh);
+          clearMicState();
+          toast("Mikrofon tidak bisa dimulai di peramban ini.");
+        }
+      }
+      function stopSpeakingSoft(){
+        if ("speechSynthesis" in window && window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+      }
+      function submitForm(form){
+        if (form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event("submit", { cancelable:true, bubbles:true }));
+      }
+      /* --- Mikrofon di setiap kolom pesan ---
+         Aturan gestur (satu-satunya petunjuk perilaku mikrofon):
+         · Ketuk sekali            → rekam pesan suara aktif (ketuk lagi = berhenti merekam)
+         · Tekan lama + geser atas → Mode Ngobrol dua arah aktif
+         · Ketuk sekali lagi saat mode dua arah aktif → mode mati */
+      function stopActiveDictation(){
+        if (activeRec){ try{ activeRec.stop(); }catch(e){} }
+        clearMicState();
+      }
+      $("#chatMicBtn").addEventListener("click", function(){
+        if (this.getAttribute("data-noclick")) return; /* baru saja ditekan lama / digeser ke atas — bukan ketukan */
+        if (state.voiceMode){ setVoiceMode(false); return; } /* ketuk saat dua arah aktif = matikan */
+        startDictation($("#chatInput"), this, {});
+      });
+      $("#waMicBtn").addEventListener("click", function(){
+        if (this.getAttribute("data-noclick")) return; /* baru saja ditekan lama / digeser ke atas — bukan ketukan */
+        if (state.waVoiceMode){ /* ketuk saat dua arah aktif = matikan */
+          state.waVoiceMode = false;
+          this.classList.remove("speaking");
+          stopActiveDictation();
+          stopSpeakingSoft();
+          toast("Mode Ngobrol WhatsApp dimatikan — mikrofon kembali ke rekam pesan suara biasa.");
+          return;
+        }
+        startDictation($("#waInput"), this, {
+          onFinal: function(){ window.__waVoice = true; submitForm($("#waForm")); }
+        });
+      });
+      $("#widgetMicBtn").addEventListener("click", function(){
+        if (this.getAttribute("data-noclick")) return; /* baru saja ditekan lama / digeser ke atas — bukan ketukan */
+        if (state.widgetVoiceMode){ /* ketuk saat dua arah aktif = matikan */
+          state.widgetVoiceMode = false;
+          this.classList.remove("speaking");
+          stopActiveDictation();
+          stopSpeakingSoft();
+          toast("Mode Ngobrol widget dimatikan — mikrofon kembali ke rekam pesan suara biasa.");
+          return;
+        }
+        startDictation($("#wAskInput"), this, {
+          onFinal: function(){ window.__widgetVoice = true; submitForm($("#wAskForm")); }
+        });
+      });
+      /* --- Mode Ngobrol Suara dua arah ---
+         Tidak ada tombol/label pengaktif terpisah: mode ini hanya menyala lewat
+         tekan lama + geser mikrofon ke atas, dan mati lewat satu ketukan mikrofon. */
+      function setVoiceMode(on, skipGreeting){
+        state.voiceMode = on;
+        $("#voicePanel").classList.toggle("on", on);
+        var mic = $("#chatMicBtn"); if (mic) mic.classList.toggle("speaking", on);
+        var pill = $("#voiceSetPill"); if (pill) pill.textContent = on ? "Dua arah aktif · RD" : "Suara RD · Bahasa Indonesia";
+        if (on){
+          var a = agentById(state.activeAgent);
+          setVoicePanelState("", "Mode Ngobrol Suara aktif", "Kamu terhubung dengan " + a.name + ". Ketuk “Mulai Bicara”, ucapkan pesanmu — " + a.short + " akan menjawab langsung dengan suara RD Bahasa Indonesia. Ketuk tombol mikrofon sekali lagi untuk mematikan mode ini.");
+          toast("Mode Ngobrol dua arah aktif: bicara lewat mikrofon, agen membalas dengan suara RD Bahasa Indonesia. Ketuk mikrofon sekali lagi untuk mematikannya.");
+          if (!skipGreeting) speakText("Halo Gas, mode ngobrol suara aktif. Silakan bicara, aku mendengarkan.", null);
+        } else {
+          if (activeRec){ try{ activeRec.stop(); }catch(e){} }
+          clearMicState();
+          if (mic) mic.classList.remove("speaking");
+          stopSpeaking();
+          toast("Mode Ngobrol dimatikan. Ketuk mikrofon sekali untuk merekam pesan suara, atau tekan lama lalu geser ke atas untuk ngobrol dua arah lagi.");
+        }
+        if (state.screen==="chat") $("#screens").scrollTop = 0;
+      }
+      $("#voiceTalkBtn").addEventListener("click", function(){
+        startDictation($("#chatInput"), $("#chatMicBtn"), {
+          live: true,
+          onFinal: function(){ submitForm($("#composer")); }
+        });
+      });
+      $("#voiceStopBtn").addEventListener("click", function(){
+        setVoiceMode(false); /* Berhenti = keluar dari Mode Ngobrol dua arah */
+      });
+      /* --- Gestur: TEKAN LAMA + geser ikon mikrofon ke atas → Mode Ngobrol dua arah ---
+         Geseran cepat tanpa menahan tidak mengaktifkan apa pun; mode hanya menyala
+         bila tombol ditahan dulu (±0,4 detik) lalu digeser ke atas melewati ambang. */
+      var LONG_PRESS_MS = 400, SLIDE_DY = 44;
+      function attachSlideUp(btn, hintEl, onSlide){
+        if (!btn) return;
+        var startY = null, downAt = 0, lastDy = 0, armed = false, holdTimer = null;
+        function heldLongEnough(){ return (Date.now() - downAt) >= LONG_PRESS_MS; }
+        function tryArm(){
+          if (startY === null || armed) return;
+          var ready = lastDy > SLIDE_DY && heldLongEnough();
+          btn.classList.toggle("slide-ready", ready);
+          if (hintEl) hintEl.classList.toggle("on", lastDy > SLIDE_DY);
+          if (ready){ armed = true; onSlide(); }
+        }
+        btn.addEventListener("pointerdown", function(e){
+          startY = e.clientY; downAt = Date.now(); lastDy = 0; armed = false;
+          btn.classList.add("dragging");
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(tryArm, LONG_PRESS_MS + 20); /* bila sudah terlanjur digeser saat tahan tercapai */
+        });
+        btn.addEventListener("pointermove", function(e){
+          if (startY === null) return;
+          lastDy = startY - e.clientY;
+          if (lastDy > 10) btn.style.transform = "translateY(" + Math.max(-36, Math.round(-lastDy * 0.55)) + "px)";
+          tryArm();
+          if (!armed && hintEl) hintEl.classList.toggle("on", lastDy > SLIDE_DY);
+        });
+        function endDrag(e){
+          if (startY === null) return;
+          var moved = (typeof e.clientY === "number") && Math.abs(e.clientY - startY) > 10;
+          var heldLong = heldLongEnough();
+          startY = null;
+          clearTimeout(holdTimer);
+          btn.style.transform = "";
+          btn.classList.remove("dragging","slide-ready");
+          if (hintEl) hintEl.classList.remove("on");
+          if (moved || heldLong){ /* cegah klik lanjutan: tekan lama / geseran bukan ketukan rekam */
+            btn.setAttribute("data-noclick","1");
+            setTimeout(function(){ btn.removeAttribute("data-noclick"); }, 400);
+          }
+        }
+        btn.addEventListener("pointerup", endDrag);
+        btn.addEventListener("pointercancel", endDrag);
+      }
+      attachSlideUp($("#chatMicBtn"), $("#chatSlideHint"), function(){
+        if (state.voiceMode) return; /* sudah aktif — mematikannya cukup ketuk mikrofon sekali */
+        setVoiceMode(true, true); /* tanpa sapaan suara — langsung mendengarkan */
+        setTimeout(function(){
+          startDictation($("#chatInput"), $("#chatMicBtn"), {
+            live: true,
+            onFinal: function(){ submitForm($("#composer")); }
+          });
+        }, 60);
+      });
+      attachSlideUp($("#waMicBtn"), $("#waSlideHint"), function(){
+        if (state.waVoiceMode) return; /* sudah aktif — mematikannya cukup ketuk mikrofon sekali */
+        state.waVoiceMode = true;
+        $("#waMicBtn").classList.add("speaking");
+        toast("Mode Ngobrol WhatsApp aktif — bicara sekarang, balasan agen dibacakan dengan suara RD Bahasa Indonesia. Ketuk mikrofon sekali lagi untuk mematikan.");
+        startDictation($("#waInput"), $("#waMicBtn"), {
+          onFinal: function(){ window.__waVoice = true; submitForm($("#waForm")); }
+        });
+      });
+      attachSlideUp($("#widgetMicBtn"), $("#widgetSlideHint"), function(){
+        if (state.widgetVoiceMode) return; /* sudah aktif — mematikannya cukup ketuk mikrofon sekali */
+        state.widgetVoiceMode = true;
+        $("#widgetMicBtn").classList.add("speaking");
+        toast("Mode Ngobrol widget aktif — bicara sekarang, jawaban agen dibacakan dengan suara RD Bahasa Indonesia. Ketuk mikrofon sekali lagi untuk mematikan.");
+        startDictation($("#wAskInput"), $("#widgetMicBtn"), {
+          onFinal: function(){ window.__widgetVoice = true; submitForm($("#wAskForm")); }
+        });
+      });
+      /* --- Pengaturan suara --- */
+      var ast = $("#autoSpeakToggle");
+      if (ast) ast.addEventListener("click", function(){
+        state.autoSpeak = !state.autoSpeak;
+        ast.textContent = state.autoSpeak ? "Aktif" : "Nonaktif";
+        ast.className = "pill" + (state.autoSpeak ? "" : " grey");
+        if (!state.autoSpeak) stopSpeakingSoft();
+        toast(state.autoSpeak
+          ? "Balasan suara otomatis aktif — di Mode Ngobrol, jawaban agen dibacakan langsung."
+          : "Balasan suara otomatis mati — balasan tetap bisa didengarkan lewat tombol speaker di tiap pesan.");
+      });
+      var gvb = $("#goVoiceBtn");
+      if (gvb) gvb.addEventListener("click", function(){ go("chat"); toast("Di Chat: ketuk mikrofon sekali untuk merekam pesan suara, tekan lama lalu geser ke atas untuk Mode Ngobrol dua arah, ketuk sekali lagi untuk mematikan."); });
+
+      /* ================= MASKOT ROBOT: 6 DESAIN + EKSPRESI DINAMIS ================= */
+      function mEyes(cy, light){
+        var col = light ? ' style="fill:#8EF0C0"' : '';
+        var sc = light ? ' style="stroke:#8EF0C0"' : '';
+        var hi = light ? '' : '<circle class="eye-hi" cx="47.2" cy="'+(cy-2.6)+'" r="2.1"/><circle class="eye-hi" cx="77.2" cy="'+(cy-2.6)+'" r="2.1"/>';
+        return '<g class="m-eyes"><g class="m-eye-open"><circle class="eye-ball" cx="45" cy="'+cy+'" r="6.2"'+col+'/><circle class="eye-ball" cx="75" cy="'+cy+'" r="6.2"'+col+'/>'+hi+'</g>'
+          + '<path class="eye-closed" d="M38 '+cy+' Q45 '+(cy+5.5)+' 52 '+cy+'"'+sc+'/><path class="eye-closed" d="M68 '+cy+' Q75 '+(cy+5.5)+' 82 '+cy+'"'+sc+'/></g>';
+      }
+      function mMouths(cy, light, half){
+        half = half || 11;
+        var sc = light ? ' style="stroke:#8EF0C0"' : '';
+        var fc = light ? ' style="fill:#8EF0C0"' : '';
+        var x1 = 60-half, x2 = 60+half;
+        return '<path class="m-mouth mouth-smile" d="M'+x1+' '+(cy-3)+' Q60 '+(cy+6.5)+' '+x2+' '+(cy-3)+'"'+sc+'/>'
+          + '<ellipse class="m-mouth mouth-o" cx="60" cy="'+cy+'" rx="4.5" ry="5.5"'+fc+'/>'
+          + '<ellipse class="m-mouth mouth-talk" cx="60" cy="'+cy+'" rx="5.5" ry="6"'+fc+'/>'
+          + '<path class="m-mouth mouth-flat" d="M'+(x1+3)+' '+cy+' H'+(x2-3)+'"'+sc+'/>'
+          + '<path class="m-mouth mouth-worry" d="M'+x1+' '+(cy+3.5)+' Q60 '+(cy-4.5)+' '+x2+' '+(cy+3.5)+'"'+sc+'/>';
+      }
+      function mCheeks(cy){
+        return '<ellipse class="m-cheek" cx="34" cy="'+cy+'" rx="6" ry="3.8"/><ellipse class="m-cheek" cx="86" cy="'+cy+'" rx="6" ry="3.8"/>';
+      }
+      var ACC_RINGS = '<g class="m-acc acc-rings"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="54"/></g>';
+      var ACC_SHADOW = '<ellipse class="m-shadow" cx="60" cy="109" rx="27" ry="5.5"/>';
+      var ACC_THOUGHT = '<g class="m-acc acc-thought"><circle cx="95" cy="31" r="3" style="fill:var(--app-surface);stroke:var(--mascot-accent)" stroke-width="1.8"/><circle cx="102" cy="22" r="4.2" style="fill:var(--app-surface);stroke:var(--mascot-accent)" stroke-width="1.8"/><circle cx="110" cy="12" r="5.4" style="fill:var(--app-surface);stroke:var(--mascot-accent)" stroke-width="1.8"/></g>';
+      var ACC_WAVES = '<g class="m-acc acc-waves"><path d="M101 51 q6.5 9 0 18"/><path d="M109 44 q10 16 0 32"/></g>';
+      var ACC_SWEAT = '<path class="m-acc acc-sweat" d="M97 27 C101 34.5 103.5 38 103.5 42.5 a6.5 6.5 0 1 1 -13 0 C90.5 38 93 34.5 97 27 Z" fill="#5BA8E8"/>';
+      var ACC_HEARTS = '<g class="m-acc acc-hearts"><path d="M20 32 C16 25 5 29 9 37 L20 47 L31 37 C35 29 24 25 20 32 Z" fill="#E05B7A"/><path d="M97 16 C94.5 11 86.5 13.5 89 19 L97 26.5 L105 19 C107.5 13.5 99.5 11 97 16 Z" fill="#E05B7A"/></g>';
+      var ACC_STARS = '<g class="m-acc acc-stars"><path d="M14 44 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8 Z" fill="#E0A83E"/><path d="M104 62 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="#E0A83E"/></g>';
+      var ACC_ZZZ = '<g class="m-acc acc-zzz"><text x="86" y="28" font-family="Manrope,sans-serif" font-size="14" font-weight="800" style="fill:var(--mascot-accent)">Z</text><text x="97" y="17" font-family="Manrope,sans-serif" font-size="10.5" font-weight="800" style="fill:var(--mascot-accent)">Z</text></g>';
+      var ACC_PHONES = '<g class="m-acc acc-phones"><path d="M28 57 A32 32 0 0 1 92 57" fill="none" stroke="#14201B" stroke-width="5" stroke-linecap="round"/><rect x="19" y="53" width="11" height="19" rx="5.5" fill="#14201B"/><rect x="90" y="53" width="11" height="19" rx="5.5" fill="#14201B"/></g>';
+      var ACC_GLASSES = '<g class="m-acc acc-glasses"><circle cx="45" cy="56" r="11.5" fill="rgba(255,255,255,.14)" stroke="#14201B" stroke-width="2.6"/><circle cx="75" cy="56" r="11.5" fill="rgba(255,255,255,.14)" stroke="#14201B" stroke-width="2.6"/><path d="M56.5 56 H63.5 M33.5 53 L23 48 M86.5 53 L97 48" stroke="#14201B" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>';
+      var ACC_TAIL = ACC_THOUGHT + ACC_WAVES + ACC_SWEAT + ACC_HEARTS + ACC_STARS + ACC_ZZZ;
+      function svgOpen(sz){ return '<svg class="mascot-svg" viewBox="0 0 120 120" width="'+sz+'" height="'+sz+'" aria-hidden="true">'; }
+      var ROBOTS = [
+        { id:"01", name:"Bolo", desc:"Robot bulat ramah — kepala bundar, telinga cakram, panel tombol di perut. Paling bersahabat untuk menemani sehari-hari.",
+          svg:function(sz){ return svgOpen(sz) + ACC_RINGS + ACC_SHADOW + '<g class="m-float">'
+            + '<line class="m-antenna" x1="60" y1="26" x2="60" y2="13"/><circle class="m-antenna-orb" cx="60" cy="10" r="5"/>'
+            + '<path class="m-arm left" d="M27 66 Q12 71 16 83"/><path class="m-arm right" d="M93 64 Q106 55 102 43"/>'
+            + '<circle class="m-body-shape" cx="19" cy="63" r="8"/><circle class="m-body-shape" cx="101" cy="63" r="8"/><circle cx="19" cy="63" r="3.4" fill="rgba(255,255,255,.4)"/><circle cx="101" cy="63" r="3.4" fill="rgba(255,255,255,.4)"/>'
+            + '<rect class="m-body-shape" x="24" y="26" width="72" height="70" rx="35"/>'
+            + '<ellipse class="m-belly" cx="60" cy="79" rx="20" ry="13.5"/><circle cx="52" cy="79" r="2.2" fill="rgba(20,32,27,.28)"/><circle cx="60" cy="79" r="2.2" fill="rgba(20,32,27,.28)"/><circle cx="68" cy="79" r="2.2" fill="rgba(20,32,27,.28)"/>'
+            + '<ellipse cx="44" cy="103" rx="9" ry="4" fill="rgba(20,32,27,.32)"/><ellipse cx="76" cy="103" rx="9" ry="4" fill="rgba(20,32,27,.32)"/>'
+            + mEyes(54) + mCheeks(64) + mMouths(68) + ACC_PHONES + ACC_GLASSES + ACC_TAIL + '</g></svg>'; } },
+        { id:"02", name:"Retro", desc:"Robot kotak retro — layar wajah hijau menyala ala komputer klasik, badan mungil. Buat yang suka gaya vintage.",
+          svg:function(sz){ return svgOpen(sz) + ACC_RINGS + ACC_SHADOW + '<g class="m-float">'
+            + '<line class="m-antenna" x1="60" y1="20" x2="60" y2="10"/><circle class="m-antenna-orb" cx="60" cy="7" r="4"/>'
+            + '<path class="m-arm left" d="M15 68 Q8 82 16 90"/><path class="m-arm right" d="M105 68 Q112 82 104 90"/>'
+            + '<rect class="m-body-shape" x="9" y="42" width="8" height="22" rx="3"/><rect class="m-body-shape" x="103" y="42" width="8" height="22" rx="3"/>'
+            + '<rect class="m-body-shape" x="18" y="20" width="84" height="62" rx="12"/>'
+            + '<rect x="27" y="29" width="66" height="44" rx="8" fill="#14201B"/>'
+            + mEyes(45, true) + mMouths(61, true, 10)
+            + '<rect class="m-body-shape" x="52" y="82" width="16" height="6"/>'
+            + '<rect class="m-body-shape" x="33" y="88" width="54" height="17" rx="6"/><circle class="m-antenna-orb" cx="60" cy="96.5" r="4"/>'
+            + '<ellipse cx="44" cy="108" rx="9" ry="3.6" fill="rgba(20,32,27,.32)"/><ellipse cx="76" cy="108" rx="9" ry="3.6" fill="rgba(20,32,27,.32)"/>'
+            + ACC_TAIL + '</g></svg>'; } },
+        { id:"03", name:"Vega", desc:"Robot ramping futuristik — visor gelap dengan mata LED, sirip antena, melayang tanpa kaki. Paling modern & minimalis.",
+          svg:function(sz){ return svgOpen(sz) + ACC_RINGS + ACC_SHADOW + '<g class="m-float">'
+            + '<path class="m-body-shape" d="M60 6 L67 24 H53 Z"/>'
+            + '<path class="m-arm" style="stroke-width:4" d="M44 83 Q31 89 33 99"/><path class="m-arm right" style="stroke-width:4" d="M76 83 Q89 89 87 99"/>'
+            + '<ellipse class="m-body-shape" cx="60" cy="49" rx="34" ry="28"/>'
+            + '<rect x="31" y="37" width="58" height="23" rx="11.5" fill="#14201B"/>'
+            + mEyes(48, true) + mMouths(69, false, 8)
+            + '<path class="m-body-shape" d="M45 79 H75 L81 103 H39 Z"/><circle cx="60" cy="91" r="5" fill="rgba(255,255,255,.55)"/>'
+            + '<ellipse cx="60" cy="107" rx="17" ry="3.5" style="fill:var(--mascot-accent)" opacity=".35"/>'
+            + ACC_TAIL + '</g></svg>'; } },
+        { id:"04", name:"Pico", desc:"Robot mini melayang — tubuh mungil, baling-baling di kepala, bola penyeimbang di bawah. Lincah & menggemaskan.",
+          svg:function(sz){ return svgOpen(sz) + ACC_RINGS + ACC_SHADOW + '<g class="m-float">'
+            + '<line class="m-antenna" x1="60" y1="30" x2="60" y2="16"/><ellipse cx="45" cy="13" rx="14" ry="3.6" style="fill:var(--mascot-accent)" opacity=".75"/><ellipse cx="75" cy="13" rx="14" ry="3.6" style="fill:var(--mascot-accent)" opacity=".75"/><circle class="m-antenna-orb" cx="60" cy="13" r="3.4"/>'
+            + '<path class="m-arm left" d="M31 59 Q19 63 21 72"/><path class="m-arm right" d="M89 59 Q101 63 99 72"/>'
+            + '<circle class="m-body-shape" cx="60" cy="59" r="31"/>'
+            + mEyes(53) + mCheeks(62) + mMouths(67)
+            + '<circle cx="60" cy="99" r="9" fill="none" style="stroke:var(--mascot-accent)" stroke-width="4"/><circle class="m-antenna-orb" cx="60" cy="99" r="3.4"/>'
+            + ACC_PHONES + ACC_GLASSES + ACC_TAIL + '</g></svg>'; } },
+        { id:"05", name:"Prof", desc:"Robot berkacamata pintar — alis serius, kacamata bundar, selalu memegang buku. Cocok menemani Agen Riset & Agen Dosen.",
+          svg:function(sz){ return svgOpen(sz) + ACC_RINGS + ACC_SHADOW + '<g class="m-float">'
+            + '<line class="m-antenna" x1="60" y1="24" x2="60" y2="13"/><circle class="m-antenna-orb" cx="60" cy="10" r="4"/>'
+            + '<rect class="m-body-shape" x="24" y="24" width="72" height="66" rx="30"/>'
+            + '<path d="M36 39 Q45 35 54 39" fill="none" stroke="#14201B" stroke-width="2.4" stroke-linecap="round"/><path d="M66 39 Q75 35 84 39" fill="none" stroke="#14201B" stroke-width="2.4" stroke-linecap="round"/>'
+            + mEyes(55)
+            + '<g class="perm-glasses"><circle cx="45" cy="55" r="12" fill="rgba(255,255,255,.16)" stroke="#14201B" stroke-width="2.8"/><circle cx="75" cy="55" r="12" fill="rgba(255,255,255,.16)" stroke="#14201B" stroke-width="2.8"/><path d="M57 55 H63 M33 52 L23 47 M87 52 L97 47" stroke="#14201B" stroke-width="2.8" stroke-linecap="round" fill="none"/></g>'
+            + mCheeks(66) + mMouths(71)
+            + '<path class="m-arm left" d="M27 76 Q32 90 43 93"/><path class="m-arm right" d="M93 76 Q88 90 77 93"/>'
+            + '<rect x="37" y="90" width="46" height="13" rx="2.5" fill="#B3543F"/><rect x="41" y="93.5" width="38" height="2.4" fill="rgba(255,255,255,.5)"/>'
+            + ACC_TAIL + '</g></svg>'; } },
+        { id:"06", name:"Titan", desc:"Robot tangguh — kepala bersudut tegas, bahu lebar, inti energi di dada. Terlihat sigap menjaga Hub & antrean persetujuan.",
+          svg:function(sz){ return svgOpen(sz) + ACC_RINGS + ACC_SHADOW + '<g class="m-float">'
+            + '<line class="m-antenna" x1="36" y1="27" x2="29" y2="14"/><line class="m-antenna" x1="84" y1="27" x2="91" y2="14"/><circle class="m-antenna-orb" cx="28" cy="11" r="3.6"/><circle class="m-antenna-orb" cx="92" cy="11" r="3.6"/>'
+            + '<rect class="m-body-shape" x="6" y="56" width="17" height="24" rx="6"/><rect class="m-body-shape" x="97" y="56" width="17" height="24" rx="6"/>'
+            + '<path class="m-arm" style="stroke-width:8" d="M14 78 Q10 93 21 99"/><path class="m-arm right" style="stroke-width:8" d="M106 78 Q110 93 99 99"/>'
+            + '<path class="m-body-shape" d="M33 25 H87 L97 43 V73 L83 91 H37 L23 73 V43 Z"/>'
+            + '<path d="M35 45 H85 V71 L77 82 H43 L35 71 Z" fill="rgba(0,0,0,.16)"/>'
+            + mEyes(55) + mMouths(71)
+            + '<rect class="m-body-shape" x="38" y="93" width="44" height="12" rx="4"/><circle class="m-antenna-orb" cx="60" cy="99" r="4.2"/>'
+            + ACC_GLASSES + ACC_TAIL + '</g></svg>'; } }
+      ];
+      function robotById(id){ for (var i=0;i<ROBOTS.length;i++) if (ROBOTS[i].id===id) return ROBOTS[i]; return ROBOTS[0]; }
+      state.robot = (function(){ try { return localStorage.getItem("md_robot") || "02"; } catch(e){ return "02"; } })();
+      function renderMascot(){
+        var r = robotById(state.robot);
+        var st = $("#stageMascot"), fl = $("#floatMascot");
+        if (st) st.innerHTML = r.svg(132);
+        if (fl) fl.innerHTML = r.svg(62);
+      }
+      function renderRobotPickers(){
+        var html = "";
+        ROBOTS.forEach(function(r){
+          html += '<button class="robot-card'+(r.id===state.robot?' active':'')+'" data-robot="'+r.id+'" aria-pressed="'+(r.id===state.robot)+'">'
+            + '<span class="r-num">Robot '+r.id+'</span>'
+            + '<span class="r-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>'
+            + '<span class="r-stage">'+r.svg(76)+'</span>'
+            + '<b>'+r.name+'</b><span class="r-desc">'+r.desc+'</span></button>';
+        });
+        var grid = $("#robotGrid"); if (grid) grid.innerHTML = html;
+        var chips = "";
+        ROBOTS.forEach(function(r){
+          chips += '<button type="button" data-robot="'+r.id+'" class="'+(r.id===state.robot?'on':'')+'">'+r.id+' · '+r.name+'</button>';
+        });
+        var ch = $("#robotChips"); if (ch) ch.innerHTML = chips;
+        $$("[data-robot]").forEach(function(b){
+          b.addEventListener("click", function(){ setRobot(b.getAttribute("data-robot"), true); });
+        });
+      }
+      function setRobot(id, announce){
+        state.robot = id;
+        var r = robotById(id);
+        renderMascot();
+        renderRobotPickers();
+        $$(".robot-name-txt").forEach(function(el){ el.textContent = r.name; });
+        $$(".robot-num-txt").forEach(function(el){ el.textContent = "Robot " + r.id; });
+        if (announce){
+          mascotReact("happy", "Halo, aku sekarang " + r.name + " (Robot " + r.id + ")! Warna aksenku mengikuti " + agentById(state.activeAgent).name + " yang sedang aktif.", 3400);
+          toast("Maskot aktif diganti: Robot " + r.id + " · " + r.name + " — berlaku di semua layar.");
+        }
+      }
+      /* — Keterangan aktivitas maskot (selalu tampil di gelembung & panggung) — */
+      var MASCOT_STATES = {
+        idle:     { label:"Santai · Siap membantu", desc:function(){ return robotById(state.robot).name + " standby menemanimu — " + AGENTS.length + " agen aktif terpantau. Ketuk aku kalau bosan!"; } },
+        happy:    { label:"Senang · Hore!", desc:function(){ return robotById(state.robot).name + " senang! Baru saja ada kabar baik dari agenmu."; } },
+        thinking: { label:"Sedang berpikir…", desc:function(){ return "Ssst — " + agentById(state.activeAgent).name + " sedang menyusun jawaban. " + robotById(state.robot).name + " ikut berpikir keras."; } },
+        listening:{ label:"Sedang mendengarkan…", desc:function(){ return robotById(state.robot).name + " memasang headphone — bicara saja, suaramu sedang diubah jadi teks."; } },
+        speaking: { label:"Sedang berbicara…", desc:function(){ return robotById(state.robot).name + " membacakan jawaban agen dengan suara RD Bahasa Indonesia."; } },
+        working:  { label:"Sedang bekerja…", desc:function(){ return robotById(state.robot).name + " berkacamata, mengawasi Broker menjalankan tugas lewat konektor."; } },
+        alert:    { label:"Perlu perhatianmu!", desc:function(){ return "Ada hal penting: agen kena limit atau ada aksi yang menunggu persetujuanmu."; } },
+        sleep:    { label:"Sedang tidur… zZ", desc:function(){ return robotById(state.robot).name + " mengantuk karena lama tidak ada aktivitas. Ketuk untuk membangunkannya!"; } },
+        love:     { label:"Tersipu · Senang menemanimu", desc:function(){ return "Diketuk terus — " + robotById(state.robot).name + " tersipu. Ia senang menemanimu, Gas."; } }
+      };
+      var mascotContext = "idle", mascotTimer = null, mascotLastAct = Date.now();
+      function setMascot(st, desc, isContext){
+        var scr = $("#phoneScreen"); if (!scr) return;
+        scr.setAttribute("data-mascot", st);
+        var meta = MASCOT_STATES[st] || MASCOT_STATES.idle;
+        $$(".mascot-status-txt").forEach(function(el){ el.textContent = meta.label; });
+        $$(".mascot-desc-txt").forEach(function(el){ el.textContent = desc || meta.desc(); });
+        var actEl = $("#mascotActivity");
+        if (actEl){ /* tulisan di bawah robot berganti dengan transisi naik + memudar */
+          actEl.classList.remove("swap");
+          void actEl.offsetWidth;
+          actEl.classList.add("swap");
+        }
+        $$("#exprGrid [data-expr]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-expr")===st); });
+        if (isContext) mascotContext = st;
+        mascotLastAct = Date.now();
+      }
+      function mascotReact(st, desc, ms){
+        setMascot(st, desc, false);
+        clearTimeout(mascotTimer);
+        mascotTimer = setTimeout(function(){ setMascot(mascotContext, null, false); }, ms || 2600);
+      }
+      function revertMascot(){ clearTimeout(mascotTimer); setMascot(mascotContext, null, false); }
+      function mascotForScreen(screen){
+        if (screen==="beranda") setMascot("idle", null, true);
+        else if (screen==="chat"){ setMascot("idle", null, true); mascotReact("happy", "Kamu masuk Chat — " + robotById(state.robot).name + " menemani " + agentById(state.activeAgent).name + " di sini.", 1900); }
+        else if (screen==="konektor") setMascot("working", robotById(state.robot).name + " mengawasi Connector Broker — semua token aman tersimpan di vault.", true);
+        else if (screen==="persetujuan"){
+          if (state.approvals.length) setMascot("alert", "Ada " + state.approvals.length + " aksi menunggu persetujuanmu — " + robotById(state.robot).name + " menjaga antreannya di sini.", true);
+          else setMascot("happy", "Antrean persetujuan bersih — tidak ada aksi yang menggantung.", true);
+        }
+        else setMascot("idle", null, true);
+      }
+      /* Ketuk robot → reaksi acak */
+      var TAP_REACTIONS = [
+        ["happy", "Hore! Diketuk — robotmu melompat senang dan melambai."],
+        ["love", "Aww — diketuk begitu, robotmu tersipu."],
+        ["happy", "Lompat! Sekali lagi? Robotmu siap main."],
+        ["working", "Siap! Diketuk sekali, robotmu langsung sigap bekerja."],
+        ["thinking", "Hmm? Diketuk saat melamun — robotmu kaget lalu ikut berpikir."]
+      ];
+      var tapIdx = 0;
+      $$("[data-mascot-tap]").forEach(function(b){
+        b.addEventListener("click", function(){
+          mascotContext = (mascotContext==="sleep") ? "idle" : mascotContext;
+          var r = TAP_REACTIONS[tapIdx % TAP_REACTIONS.length]; tapIdx++;
+          mascotReact(r[0], r[1].replace("robotmu", robotById(state.robot).name), 2300);
+        });
+      });
+      /* Seret robot melayang ke posisi mana pun di dalam layar */
+      (function(){
+        var fl = $("#mascotFloat"); if (!fl) return;
+        var sx = 0, sy = 0, ox = 0, oy = 0, dragging = false, moved = false;
+        fl.addEventListener("pointerdown", function(e){
+          var scr = $("#phoneScreen"); if (!scr) return;
+          var fr = fl.getBoundingClientRect(), sr = scr.getBoundingClientRect();
+          sx = e.clientX; sy = e.clientY;
+          ox = fr.left - sr.left; oy = fr.top - sr.top;
+          dragging = true; moved = false;
+          fl.classList.add("dragging");
+          var capEl = fl.querySelector(".mascot-btn") || fl;
+          try { capEl.setPointerCapture(e.pointerId); } catch(err){}
+        });
+        fl.addEventListener("pointermove", function(e){
+          if (!dragging) return;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+          if (!moved) return;
+          var scr = $("#phoneScreen"); if (!scr) return;
+          var sr = scr.getBoundingClientRect();
+          var nx = Math.max(4, Math.min(ox + dx, sr.width - fl.offsetWidth - 4));
+          var ny = Math.max(44, Math.min(oy + dy, sr.height - fl.offsetHeight - 72));
+          fl.style.left = nx + "px";
+          fl.style.top = ny + "px";
+          fl.style.right = "auto";
+          fl.style.bottom = "auto";
+        });
+        function endDrag(){
+          if (!dragging) return;
+          dragging = false;
+          fl.classList.remove("dragging");
+          if (moved){
+            fl.setAttribute("data-dragged", "1");
+            setTimeout(function(){ fl.removeAttribute("data-dragged"); }, 350);
+          }
+        }
+        fl.addEventListener("pointerup", endDrag);
+        fl.addEventListener("pointercancel", endDrag);
+        fl.addEventListener("click", function(e){
+          if (fl.getAttribute("data-dragged")){
+            e.stopPropagation();
+            e.preventDefault();
+            fl.removeAttribute("data-dragged");
+          }
+        }, true);
+      })();
+      /* Galeri ekspresi di Pengaturan */
+      $$("#exprGrid [data-expr]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var st = b.getAttribute("data-expr");
+          mascotReact(st, null, 3600);
+          toast("Ekspresi robot: “" + (MASCOT_STATES[st] ? MASCOT_STATES[st].label : st) + "” — keterangan aktivitasnya tampil di gelembung robot.");
+        });
+      });
+      /* Sakelar tampil/sembunyi robot */
+      var mt = $("#mascotToggle");
+      if (mt) mt.addEventListener("click", function(){
+        var scr = $("#phoneScreen");
+        var hidden = scr.classList.toggle("mascot-hidden");
+        mt.textContent = hidden ? "Sembunyi" : "Tampil";
+        mt.className = "pill" + (hidden ? " grey" : "");
+        toast(hidden ? "Robot disembunyikan dari semua layar." : "Robot tampil lagi — melayang dan bisa diseret, keterangan aktivitasnya ada di bawah robot.");
+      });
+      /* Lama diam → mengantuk; aktivitas apa pun membangunkannya */
+      var phoneScr = $("#phoneScreen");
+      if (phoneScr) phoneScr.addEventListener("pointerdown", function(){
+        mascotLastAct = Date.now();
+        if (phoneScr.getAttribute("data-mascot")==="sleep") setMascot("idle", null, true);
+      });
+      setInterval(function(){
+        if (Date.now() - mascotLastAct > 50000 && phoneScr && phoneScr.getAttribute("data-mascot")==="idle") setMascot("sleep", null, true);
+      }, 6000);
+      /* Aksen robot mengikuti agen aktif + render awal */
+      if (phoneScr) phoneScr.style.setProperty("--mascot-accent", agentById(state.activeAgent).color);
+      renderMascot();
+      renderRobotPickers();
+      setMascot("idle", null, true);
+
+      
+      /* ============ PERSISTENSI LOKAL (Tahap 1) ============ */
+      function mdSave(){
+        try {
+          localStorage.setItem("md_theme", state.theme);
+          localStorage.setItem("md_robot", state.robot);
+          localStorage.setItem("md_failover", state.failoverMode);
+          localStorage.setItem("md_autospeak", state.autoSpeak ? "1" : "0");
+          localStorage.setItem("md_approvals", JSON.stringify(state.approvals));
+        } catch(e){}
+      }
+      setInterval(mdSave, 1500);
+      document.addEventListener("visibilitychange", function(){ if (document.hidden) mdSave(); });
+      window.addEventListener("beforeunload", mdSave);
+
+      /* ================= INIT ================= */
+      renderSlots();
+      renderArchive();
+      renderRail();
+      renderConnectors();
+      renderApprovals();
+      renderWidgetAgents();
+      renderWidgetDots();
+      applyTheme((function(){ try { return localStorage.getItem("md_theme") || "zamrud"; } catch(e){ return "zamrud"; } })(), false);
+      pushMsg("ai", agentById(1), agentById(1).greet);
+
+      /* ============ SERVER HUB (Tahap 2) ============ */
+      /* Lapisan konfigurasi koneksi ke server Hub + Connector Broker.
+         URL kosong = aplikasi tetap 100% simulasi lokal (perilaku Tahap 1
+         tidak berubah). URL terisi = status koneksi bisa diuji ke GET /health. */
+      (function(){
+        var input = document.getElementById("hubUrlInput");
+        var pill = document.getElementById("hubStatusPill");
+        var statusText = document.getElementById("hubStatusText");
+        var saveBtn = document.getElementById("hubSaveBtn");
+        var testBtn = document.getElementById("hubTestBtn");
+        if (!input || !saveBtn || !testBtn) return;
+        function getHubUrl(){
+          try { return (localStorage.getItem("md_hub_url") || "").replace(/\/+$/, ""); } catch(e){ return ""; }
+        }
+        function refreshLabel(tested){
+          var url = getHubUrl();
+          if (!url) {
+            pill.textContent = "Simulasi lokal";
+            if (!tested) statusText.textContent = "Status: URL kosong — aplikasi berjalan simulasi lokal (Tahap 1).";
+          } else {
+            pill.textContent = "Hub diatur";
+            if (!tested) statusText.textContent = "Status: URL tersimpan (" + url + ") — ketuk Uji Koneksi untuk memeriksa server.";
+          }
+        }
+        input.value = getHubUrl();
+        refreshLabel(false);
+        saveBtn.addEventListener("click", function(){
+          var url = (input.value || "").trim().replace(/\/+$/, "");
+          try { localStorage.setItem("md_hub_url", url); } catch(e){}
+          input.value = url;
+          refreshLabel(false);
+          statusText.textContent = url ? ("Status: URL disimpan (" + url + "). Ketuk Uji Koneksi untuk memeriksa server.") : "Status: URL dikosongkan — aplikasi kembali ke simulasi lokal.";
+        });
+        testBtn.addEventListener("click", function(){
+          var url = (input.value || "").trim().replace(/\/+$/, "") || getHubUrl();
+          if (!url) { refreshLabel(true); statusText.textContent = "Status: isi URL server dulu, lalu uji koneksi."; return; }
+          statusText.textContent = "Status: menghubungi " + url + "/health …";
+          var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
+          fetch(url + "/health", { method: "GET", signal: ctrl ? ctrl.signal : undefined })
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+              if (timer) clearTimeout(timer);
+              pill.textContent = "Hub terhubung";
+              statusText.textContent = "Status: TERHUBUNG ✓ " + (d.service || "musedeck-hub") + " v" + (d.version || "?") + " · basis data " + (d.db || "?") + " (" + (d.db_mode || "?") + ") · mesin agen: " + (d.agent_engine || "?") + ". Chat di aplikasi ini masih simulasi lokal sampai login Hub diaktifkan.";
+            })
+            .catch(function(){
+              if (timer) clearTimeout(timer);
+              pill.textContent = "Hub diatur";
+              statusText.textContent = "Status: GAGAL terhubung ke " + url + "/health — periksa alamatnya dan pastikan server sudah dideploy & menyala.";
+            });
+        });
+        /* Diekspos untuk tahap berikutnya (chat via server) tanpa mengubah alur lama. */
+        window.MuseDeckHub = { getUrl: getHubUrl };
+      })();
+    </script>
+  </body>
+</html>
